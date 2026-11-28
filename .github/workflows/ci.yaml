@@ -116,3 +116,36 @@ jobs:
             --max 5 \
             --set-secrets "ConnectionStrings__DefaultConnection=supabase-connection-string:latest"
 
+      - name: Allow public access to API
+        run: |
+          gcloud run services add-iam-policy-binding my-api \
+            --region europe-west1 \
+            --member="allUsers" \
+            --role="roles/run.invoker"
+
+            - name: Deploy Blazor to Cloud Run
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          BLAZOR_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-blazor:${IMAGE_TAG}"
+
+          gcloud run deploy my-blazor \
+            --image "$BLAZOR_IMAGE" \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --port 8080 \
+            --memory 512Mi \
+            --cpu 1 \
+            --min 0 \
+            --max 5 \
+            --update-env-vars "ApiBaseUrl=https://my-api-790778855270.europe-west1.run.app/"
+
+      - name: Allow public access to Blazor
+        run: |
+          gcloud run services add-iam-policy-binding my-blazor \
+            --region europe-west1 \
+            --member="allUsers" \
+            --role="roles/run.invoker"
+
+
