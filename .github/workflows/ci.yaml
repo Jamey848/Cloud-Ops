@@ -55,7 +55,7 @@ jobs:
 
       - name: Build Docker containers
         env:
-          SUPABASE_CONNECTION_STRING: ${SUPABASE_CONNECTION_STRING:-}
+          SUPABASE_CONNECTION_STRING: ci-placeholder
         run: docker compose -f Project/docker-compose.yaml build
 
   deploy:
@@ -123,7 +123,7 @@ jobs:
             --member="allUsers" \
             --role="roles/run.invoker"
 
-            - name: Deploy Blazor to Cloud Run
+      - name: Deploy Blazor to Cloud Run
         env:
           IMAGE_TAG: ${{ github.sha }}
         run: |
