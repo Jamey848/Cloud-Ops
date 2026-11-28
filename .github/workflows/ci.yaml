@@ -96,3 +96,23 @@ jobs:
           BLAZOR_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-blazor:${IMAGE_TAG}"
           docker build -t "$BLAZOR_IMAGE" -f Project/CloudOpsBlazor/Dockerfile Project/CloudOpsBlazor
           docker push "$BLAZOR_IMAGE"
+
+      - name: Deploy API to Cloud Run
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          API_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-api:${IMAGE_TAG}"
+
+          gcloud run deploy my-api \
+            --image "$API_IMAGE" \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --service-account gecko-service-account@gecko-project-501510.iam.gserviceaccount.com \
+            --port 8080 \
+            --memory 512Mi \
+            --cpu 1 \
+            --min 0 \
+            --max 5 \
+            --set-secrets "ConnectionStrings__DefaultConnection=supabase-connection-string:latest"
+
