@@ -80,3 +80,19 @@ jobs:
 
       - name: Configure Docker authentication
         run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+      
+      - name: Build and push API image
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          API_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-api:${IMAGE_TAG}"
+          docker build -t "$API_IMAGE" -f Project/blazor_API/Dockerfile Project/blazor_API
+          docker push "$API_IMAGE"
+
+      - name: Build and push Blazor image
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          BLAZOR_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-blazor:${IMAGE_TAG}"
+          docker build -t "$BLAZOR_IMAGE" -f Project/CloudOpsBlazor/Dockerfile Project/CloudOpsBlazor
+          docker push "$BLAZOR_IMAGE"
