@@ -1,0 +1,151 @@
+
+name: CI - ASP.NET Core & Blazor
+
+on:
+  push:
+    branches: [master, docker-integration]
+  pull_request:
+    branches: [master, docker-integration]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      # Backend
+      - name: Restore Backend
+        run: dotnet restore Project/blazor_API/Recommendation_engine.sln
+
+      - name: Build Backend
+        run: dotnet build Project/blazor_API/Recommendation_engine.sln --no-restore -c Release
+
+      - name: Test Backend
+        run: dotnet test Project/blazor_API/Recommendation_engine.sln --no-build -c Release
+
+      # Blazor
+      - name: Restore Blazor
+        run: dotnet restore Project/CloudOpsBlazor/CloudOpsBlazor.sln
+
+      - name: Build Blazor
+        run: dotnet build Project/CloudOpsBlazor/CloudOpsBlazor.sln --no-restore -c Release
+
+      - name: Test Blazor
+        run: dotnet test Project/CloudOpsBlazor/CloudOpsBlazor.sln --no-build -c Release
+
+      # Docker
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker containers
+        env:
+          SUPABASE_CONNECTION_STRING: ci-placeholder
+        run: docker compose -f Project/docker-compose.yaml build
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      
+      - name: Set up Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: gecko-project-501510
+
+      - name: Configure Docker authentication
+        run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+      
+      - name: Build and push API image
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          API_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-api:${IMAGE_TAG}"
+          docker build -t "$API_IMAGE" -f Project/blazor_API/Dockerfile Project/blazor_API
+          docker push "$API_IMAGE"
+
+      - name: Build and push Blazor image
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          BLAZOR_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-blazor:${IMAGE_TAG}"
+          docker build -t "$BLAZOR_IMAGE" -f Project/CloudOpsBlazor/Dockerfile Project/CloudOpsBlazor
+          docker push "$BLAZOR_IMAGE"
+
+      - name: Deploy API to Cloud Run
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          API_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-api:${IMAGE_TAG}"
+
+          gcloud run deploy my-api \
+            --image "$API_IMAGE" \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --service-account gecko-service-account@gecko-project-501510.iam.gserviceaccount.com \
+            --port 8080 \
+            --memory 512Mi \
+            --cpu 1 \
+            --min 0 \
+            --max 5 \
+            --set-secrets "ConnectionStrings__DefaultConnection=supabase-connection-string:latest"
+
+      - name: Allow public access to API
+        run: |
+          gcloud run services add-iam-policy-binding my-api \
+            --region europe-west1 \
+            --member="allUsers" \
+            --role="roles/run.invoker"
+
+      - name: Deploy Blazor to Cloud Run
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          BLAZOR_IMAGE="europe-west1-docker.pkg.dev/gecko-project-501510/app-images/my-blazor:${IMAGE_TAG}"
+
+          gcloud run deploy my-blazor \
+            --image "$BLAZOR_IMAGE" \
+            --region europe-west1 \
+            --platform managed \
+            --allow-unauthenticated \
+            --port 8080 \
+            --memory 512Mi \
+            --cpu 1 \
+            --min 0 \
+            --max 5 \
+            --update-env-vars "ApiBaseUrl=https://my-api-790778855270.europe-west1.run.app/"
+
+      - name: Allow public access to Blazor
+        run: |
+          gcloud run services add-iam-policy-binding my-blazor \
+            --region europe-west1 \
+            --member="allUsers" \
+            --role="roles/run.invoker"
+
+
