@@ -22,5 +22,7 @@ namespace Recommendation_engine
 
         [Column("profile_name")]
         public string? ProfileName { get; set; }
+
+        public ICollection<Preferences>? Preferences { get; set; }
     }
 }

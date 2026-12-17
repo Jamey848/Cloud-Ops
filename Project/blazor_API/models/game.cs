@@ -66,6 +66,7 @@ namespace Recommendations_engine
         public ICollection<GameGenre>? GameGenres { get; set; } = [];
         public ICollection<GameTag>? GameTags { get; set; } = [];
         public ICollection<GameCategory>? GameCategories { get; set; } = [];
+        public ICollection<Preferences>? Preferences { get; set; }
 
     }
 }

@@ -122,6 +122,64 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Recommendations_engine.GamesController",
+    "Method": "GetUserPreferences",
+    "RelativePath": "api/Games/Preferences/{userId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Recommendations_engine.GamesController",
+    "Method": "GetRecommendations",
+    "RelativePath": "api/Games/Recommendations",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[Recommendation_engine.DTO.GameRecommendationDto, Recommendation_engine, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Recommendations_engine.GamesController",
+    "Method": "UpdatePreference",
+    "RelativePath": "api/Games/UpdatePreference",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Recommendation_engine.DTO.UpdatePreference",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Recommendations_engine.AuthenticationController",
     "Method": "AddUser",
     "RelativePath": "Authentication/AddUser",

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Recommendation_engine.Controllers;
 
 namespace Recommendations_engine
 {
@@ -15,6 +16,8 @@ namespace Recommendations_engine
 
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseNpgsql(connectionString));
+
+            builder.Services.AddScoped<RecommendationService>();
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();

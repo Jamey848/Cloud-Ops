@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CloudOpsBlazor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6befc6ce5acd448f6019ccc99fb4a2f0126d445f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a29e0cc3b00c1f67206683a441fcc87f50492491")]
 [assembly: System.Reflection.AssemblyProductAttribute("CloudOpsBlazor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CloudOpsBlazor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

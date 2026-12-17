@@ -256,6 +256,106 @@
         }
       }
     },
+    "/api/Games/UpdatePreference": {
+      "patch": {
+        "tags": [
+          "Games"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePreference"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePreference"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePreference"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Games/Preferences/{userId}": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Games/Recommendations": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GameRecommendationDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GameRecommendationDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GameRecommendationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/": {
       "get": {
         "tags": [
@@ -302,6 +402,13 @@
           },
           "profileName": {
             "type": "string",
+            "nullable": true
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Preferences"
+            },
             "nullable": true
           }
         },
@@ -522,6 +629,36 @@
         },
         "additionalProperties": false
       },
+      "GameRecommendationDto": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "headerImage": {
+            "type": "string",
+            "nullable": true
+          },
+          "cosineSimilarity": {
+            "type": "number",
+            "format": "double"
+          },
+          "compositeScore": {
+            "type": "number",
+            "format": "double"
+          },
+          "finalScore": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
       "GameTag": {
         "type": "object",
         "properties": {
@@ -678,6 +815,68 @@
         },
         "additionalProperties": false
       },
+      "Preferences": {
+        "required": [
+          "appID",
+          "preferenceID",
+          "userID"
+        ],
+        "type": "object",
+        "properties": {
+          "preferenceID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "appID": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "userID": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "isLiked": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isDisliked": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isFavorite": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isRefunded": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isReviewed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isHidden": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isWishlisted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "hoursPlayed": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "game": {
+            "$ref": "#/components/schemas/game"
+          },
+          "user": {
+            "$ref": "#/components/schemas/AppUser"
+          }
+        },
+        "additionalProperties": false
+      },
       "Price": {
         "type": "object",
         "properties": {
@@ -747,6 +946,53 @@
           },
           "tagName": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdatePreference": {
+        "type": "object",
+        "properties": {
+          "appID": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "userID": {
+            "type": "string",
+            "nullable": true
+          },
+          "isLiked": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isDisliked": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isFavorite": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isRefunded": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isReviewed": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isHidden": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isWishlisted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "hoursPlayed": {
+            "type": "number",
+            "format": "double",
             "nullable": true
           }
         },
@@ -855,6 +1101,13 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GameCategory"
+            },
+            "nullable": true
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Preferences"
             },
             "nullable": true
           }

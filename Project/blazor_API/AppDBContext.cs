@@ -14,6 +14,9 @@ namespace Recommendations_engine
           // Then the options are passed to the parent: DBContext
         public DbSet<game> Games => Set<game>(); // "A DbSet represents a collection of game records that EF Core can query and manipulate."
         public DbSet<AppUser> AppUsers { get; set; }
+        public DbSet<Preferences> Preferences { get; set; }
+        public DbSet<UTG> UserPreferences { get; set; }
+        public DbSet<game_features> GameFeature { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder) /*
                                                                                 protected means the method is available to this class and certain derived classes.
@@ -23,6 +26,54 @@ namespace Recommendations_engine
                                                                             */
         {
             base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<UTG>(entity =>
+            {
+                entity.ToTable("user_tag_preferences");
+
+                entity.HasKey(p => new { p.UserID, p.TagID });
+
+                entity.HasOne<AppUser>()
+                    .WithMany()
+                    .HasForeignKey(p => p.UserID);
+
+                entity.HasOne<Tag>()
+                    .WithMany()
+                    .HasForeignKey(p => p.TagID);
+            });
+
+            modelBuilder.Entity<game_features>(entity =>
+            {
+                entity.ToTable("game_features");
+
+                entity.HasKey(p => new { p.AppId, p.TagId });
+
+                // Relationship with Games
+                entity.HasOne<game>()
+                    .WithMany()
+                    .HasForeignKey(p => p.AppId);
+
+                // Relationship with Tags
+                entity.HasOne<Tag>()
+                    .WithMany()
+                    .HasForeignKey(p => p.TagId);
+            });
+
+            modelBuilder.Entity<Preferences>(entity =>
+            {
+                entity.ToTable("preferences");
+
+                entity.HasKey(p => p.PreferenceID);
+
+                entity.HasOne(p => p.game)
+                    .WithMany(g => g.Preferences)
+                    .HasForeignKey(p => p.AppID);
+
+                // User -> Preferences (1:N)
+                entity.HasOne(p => p.user)
+                    .WithMany(u => u.Preferences)
+                    .HasForeignKey(p => p.UserID);
+            });
 
             modelBuilder.Entity<game>(entity =>
             {

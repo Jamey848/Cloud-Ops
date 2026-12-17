@@ -7,6 +7,7 @@
 @using Recommendations_engine
 @inject IWebHostEnvironment Environment
 @inject HttpClient Http
+@inject Services.AuthService Auth
 
 @using System.Text.Json
 
@@ -229,10 +230,14 @@
                 <div class="game-grid">
                     @foreach (var game in Games.Take(VisibleGameCount))
                     {
-                        <GameCard
-                            @key="game.Appid"
-                            Game="game"
-                            Rank="@(Games.IndexOf(game) + 1)" />
+                        <GameCard @key="game.Appid"
+                                  Game="game"
+                                  Rank="@(Games.IndexOf(game) + 1)"
+                                  UserID="@userId"
+                                  IsLoggedIn="@isLoggedIn"
+                                  SavedPreference="@(userPreferences.FirstOrDefault(
+                                          p => p.AppID == game.Appid
+                                      ))" />
                     }
                 </div>
 
@@ -270,6 +275,11 @@
 
     private bool LoadingGames = false;
     private string? GameLoadError;
+
+    private string? userId;
+    private bool isLoggedIn;
+
+    private List<UpdatePreference> userPreferences = new();
 
     // METADATA MODELS
 
@@ -323,6 +333,8 @@
 
     protected override async Task OnInitializedAsync()
     {
+        await LoadUserPreferences();
+
         try
         {
             var dataPath = Path.Combine(
@@ -446,5 +458,40 @@
         SearchName = "";
         MaxPrice = 30;
         SortOrder = "popularity";
+    }
+
+    private async Task LoadUserPreferences()
+    {
+        try
+        {
+            userId = await Auth.CheckStorage();
+
+            isLoggedIn = !string.IsNullOrWhiteSpace(userId);
+
+            userPreferences = new();
+
+            if (isLoggedIn)
+            {
+                var url = $"api/Games/Preferences/{Uri.EscapeDataString(userId!)}";
+
+                userPreferences =
+                    await Http.GetFromJsonAsync<List<UpdatePreference>>(url)
+                    ?? new();
+            }
+
+            Console.WriteLine("===== EXPLORER AUTH CHECK =====");
+            Console.WriteLine($"UserID: {userId ?? "NULL"}");
+            Console.WriteLine($"IsLoggedIn: {isLoggedIn}");
+            Console.WriteLine($"Preferences loaded: {userPreferences.Count}");
+            Console.WriteLine("===============================");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"EXPLORER PREFERENCES ERROR: {ex.Message}");
+
+            userId = null;
+            isLoggedIn = false;
+            userPreferences = new();
+        }
     }
 }

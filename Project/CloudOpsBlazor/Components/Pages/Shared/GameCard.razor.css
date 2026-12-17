@@ -1,7 +1,6 @@
-﻿
-.game-card {
+﻿.game-card {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     background: #151827;
     border: 1px solid #30234f;
     border-radius: 15px;
@@ -12,11 +11,6 @@
     transform: translateY(-6px);
     border-color: #8b5cf6;
     box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
-}
-
-.game-cover {
-    height: 190px;
-    background: #202438;
 }
 
 .game-cover img {
@@ -52,3 +46,193 @@
     font-size: 11px;
     color: #999db1;
 }
+
+
+/* Game cover needs to contain the floating buttons */
+.game-cover {
+    height: 190px;
+    background: #202438;
+    position: relative;
+    overflow: visible;
+}
+
+/* Shared floating button styling */
+.preference-button {
+    position: relative;
+    z-index: 3;
+    border: none;
+    outline: none;
+    background: rgba(15, 17, 30, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+    transition: all 0.2s ease;
+    opacity: 0.85;
+}
+
+    .preference-button:hover {
+        opacity: 1;
+        transform: scale(1.12);
+        background: rgba(30, 32, 50, 0.95);
+    }
+
+    /* Favorite: top left */
+    .favorite-button {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        z-index: 5;
+    }
+
+    /* Like and dislike: bottom left */
+    .game-actions {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        display: flex;
+        gap: 9px;
+    }
+
+    /* Active states */
+    .preference-button.liked {
+        color: #4ade80;
+        opacity: 1;
+        background: rgba(34, 197, 94, 0.18);
+        box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+    }
+
+    .preference-button.disliked {
+        color: #fb7185;
+        opacity: 1;
+        background: rgba(239, 68, 68, 0.18);
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
+    }
+
+    .preference-button.favorite {
+        color: #facc15;
+        opacity: 1;
+        background: rgba(250, 204, 21, 0.18);
+        box-shadow: 0 0 14px rgba(250, 204, 21, 0.3);
+    }
+
+    .preference-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.4;
+    }
+
+    .preference-error {
+        display: block;
+        padding: 0 14px 12px;
+        color: #ef4444;
+        font-size: 12px;
+    }
+
+    .settings-button {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 5;
+    }
+
+.game-settings-menu {
+    position: absolute;
+    top: 48px;
+    left: 10px;
+    z-index: 20;
+    width: 200px;
+    max-height: 220px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    box-sizing: border-box;
+    background-color: #20232b;
+    color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+        /* Menu heading */
+        .game-settings-menu h4 {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        /* Individual checkbox rows */
+        .game-settings-menu label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 0;
+            cursor: pointer;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        /* Checkbox appearance */
+        .game-settings-menu input[type="checkbox"] {
+            cursor: pointer;
+            accent-color: #7c9cff;
+            flex-shrink: 0;
+        }
+
+        /* Optional scrollbar styling */
+        .game-settings-menu::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .game-settings-menu::-webkit-scrollbar-thumb {
+            background: #666;
+            border-radius: 10px;
+        }
+
+    /* Media queries for responsive design */
+    @media (max-width: 768px) {
+        .game-card {
+            border-radius: 10px;
+        }
+
+        .game-info h3 {
+            font-size: 12px;
+        }
+
+        .game-info span {
+            font-size: 10px;
+        }
+
+        .game-cover {
+            height: 160px;
+        }
+
+        .preference-button {
+            width: 34px;
+            height: 34px;
+            font-size: 17px;
+        }
+
+        .game-settings-menu {
+            width: 180px;
+            padding: 12px;
+        }
+
+        .game-settings-menu h4 {
+            font-size: 14px;
+        }
+
+        .game-settings-menu label {
+            font-size: 12px;
+        }
+
+        .game-settings-menu input[type="checkbox"] {
+            accent-color: #6b8eaf;
+        }
+    }

@@ -1,16 +1,101 @@
 ﻿@using Recommendations_engine
+@using System.Net.Http.Json
+@inject HttpClient Http
+@rendermode InteractiveServer
 
 <div class="game-card" @onclick="SelectGame">
 
     <span class="game-rank">#@Rank</span>
 
     <div class="game-cover">
+
         @if (!string.IsNullOrWhiteSpace(Game.Header_image))
         {
             <img src="@Game.Header_image"
                  alt="@Game.Name"
                  loading="lazy" />
         }
+
+        <button type="button"
+                class="preference-button favorite-button @(IsFavorite ? "active favorite" : "")"
+                title="Favorite"
+                disabled="@isSaving"
+                @onclick="() => SavePreferenceAsync(nameof(UpdatePreference.IsFavorite), !IsFavorite)"
+                @onclick:stopPropagation="true">
+            ★
+        </button>
+
+        <button type="button"
+                class="preference-button settings-button"
+                title="Game settings"
+                @onclick="ToggleSettings"
+                @onclick:stopPropagation="true">
+            ⚙
+        </button>
+
+        @if (isSettingsOpen)
+        {
+            <div class="game-settings-menu"
+                 @onclick:stopPropagation="true">
+
+                <h4>Game preferences</h4>
+
+                <label>
+                    <input type="checkbox"
+                           checked="@IsRefunded"
+                           disabled="@isSaving"
+                           @onchange="(e) => SavePreferenceAsync(nameof(UpdatePreference.IsRefunded), (bool)e.Value!)" />
+                    Refunded
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           checked="@IsReviewed"
+                           disabled="@isSaving"
+                           @onchange="(e) => SavePreferenceAsync(nameof(UpdatePreference.IsReviewed), (bool)e.Value!)" />
+                    Reviewed
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           checked="@IsHidden"
+                           disabled="@isSaving"
+                           @onchange="(e) => SavePreferenceAsync(nameof(UpdatePreference.IsHidden), (bool)e.Value!)" />
+                    Hidden
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                           checked="@IsWishlisted"
+                           disabled="@isSaving"
+                           @onchange="(e) => SavePreferenceAsync(nameof(UpdatePreference.IsWishlisted), (bool)e.Value!)" />
+                    Wishlisted
+                </label>
+
+            </div>
+        }
+
+        <div class="game-actions">
+
+            <button type="button"
+                    class="preference-button @(IsLiked ? "active liked" : "")"
+                    title="Like"
+                    disabled="@isSaving"
+                    @onclick="() => SavePreferenceAsync(nameof(UpdatePreference.IsLiked), !IsLiked)"
+                    @onclick:stopPropagation="true">
+                👍
+            </button>
+
+            <button type="button"
+                    class="preference-button @(IsDisliked ? "active disliked" : "")"
+                    title="Dislike"
+                    disabled="@isSaving"
+                    @onclick="() => SavePreferenceAsync(nameof(UpdatePreference.IsDisliked), !IsDisliked)"
+                    @onclick:stopPropagation="true">
+                👎
+            </button>
+
+        </div>
     </div>
 
     <div class="game-info">
@@ -18,20 +103,225 @@
         <span>@Game.Release_date</span>
     </div>
 
+    @if (!string.IsNullOrWhiteSpace(errorMessage))
+    {
+        <span class="preference-error">@errorMessage</span>
+    }
+
 </div>
 
 @code {
-    [Parameter]
-    public game_card Game { get; set; } = default!;
+    [Parameter] public game_card Game { get; set; } = default!;
+    [Parameter] public int Rank { get; set; }
+    [Parameter] public string? UserID { get; set; }
+    [Parameter] public EventCallback<game_card> OnGameSelected { get; set; }
+    [Parameter] public bool IsLoggedIn { get; set; }
+    [Parameter] public UpdatePreference? SavedPreference { get; set; }
 
-    [Parameter]
-    public int Rank { get; set; }
+    private bool IsLiked;
+    private bool IsDisliked;
+    private bool IsFavorite;
 
-    [Parameter]
-    public EventCallback<game_card> OnGameSelected { get; set; }
+    private bool IsRefunded;
+    private bool IsReviewed;
+    private bool IsHidden;
+    private bool IsWishlisted;
+
+    private bool isSaving;
+    private string? errorMessage;
+    private CancellationTokenSource? errorMessageCts;
+    private long? lastAppId;
+    private UpdatePreference? lastSavedPreference;
+
+    private bool isSettingsOpen;
+
+    private async Task ShowErrorAsync(string message)
+    {
+        errorMessageCts?.Cancel();
+        errorMessageCts?.Dispose();
+
+        errorMessageCts = new CancellationTokenSource();
+        var token = errorMessageCts.Token;
+
+        errorMessage = message;
+
+        try
+        {
+            await Task.Delay(4000, token);
+            errorMessage = null;
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (TaskCanceledException)
+        {
+            
+        }
+    }
+
+    protected override void OnParametersSet()
+    {
+        bool gameChanged = lastAppId != Game.Appid;
+        bool preferenceChanged = !ReferenceEquals(
+            lastSavedPreference,
+            SavedPreference);
+
+        if (gameChanged || preferenceChanged)
+        {
+            lastAppId = Game.Appid;
+
+            IsLiked = SavedPreference?.IsLiked == true;
+            IsDisliked = SavedPreference?.IsDisliked == true;
+            IsFavorite = SavedPreference?.IsFavorite == true;
+
+            IsRefunded = SavedPreference?.IsRefunded == true;
+            IsReviewed = SavedPreference?.IsReviewed == true;
+            IsHidden = SavedPreference?.IsHidden == true;
+            IsWishlisted = SavedPreference?.IsWishlisted == true;
+        }
+    }
 
     private async Task SelectGame()
     {
         await OnGameSelected.InvokeAsync(Game);
     }
+
+    private async Task SavePreferenceAsync(string property, bool value)
+    {
+        if (isSaving)
+            return;
+
+        if (!IsLoggedIn || string.IsNullOrWhiteSpace(UserID))
+        {
+            await ShowErrorAsync("You must be logged in to save preferences.");
+            return;
+        }
+
+        isSaving = true;
+        errorMessage = null;
+
+        // Save old values for rollback.
+        bool oldLiked = IsLiked;
+        bool oldDisliked = IsDisliked;
+        bool oldFavorite = IsFavorite;
+
+        bool oldRefunded = IsRefunded;
+        bool oldReviewed = IsReviewed;
+        bool oldHidden = IsHidden;
+        bool oldWishlisted = IsWishlisted;
+
+        // Update local state.
+        switch (property)
+        {
+            case nameof(UpdatePreference.IsLiked):
+                IsLiked = value;
+                if (value) IsDisliked = false;
+                break;
+
+            case nameof(UpdatePreference.IsDisliked):
+                IsDisliked = value;
+                if (value) IsLiked = false;
+                break;
+
+            case nameof(UpdatePreference.IsFavorite):
+                IsFavorite = value;
+                break;
+
+            case nameof(UpdatePreference.IsRefunded):
+                IsRefunded = value;
+                break;
+
+            case nameof(UpdatePreference.IsReviewed):
+                IsReviewed = value;
+                break;
+
+            case nameof(UpdatePreference.IsHidden):
+                IsHidden = value;
+                break;
+
+            case nameof(UpdatePreference.IsWishlisted):
+                IsWishlisted = value;
+                break;
+
+            default:
+                isSaving = false;
+                return;
+        }
+
+        var dto = new UpdatePreference
+        {
+            AppID = Game.Appid,
+            UserID = UserID,
+
+            IsLiked = property == nameof(UpdatePreference.IsLiked) ? value : null,
+            IsDisliked = property == nameof(UpdatePreference.IsDisliked) ? value : null,
+            IsFavorite = property == nameof(UpdatePreference.IsFavorite) ? value : null,
+
+            IsRefunded = property == nameof(UpdatePreference.IsRefunded) ? value : null,
+            IsReviewed = property == nameof(UpdatePreference.IsReviewed) ? value : null,
+            IsHidden = property == nameof(UpdatePreference.IsHidden) ? value : null,
+            IsWishlisted = property == nameof(UpdatePreference.IsWishlisted) ? value : null
+        };
+
+        // Likes and dislikes remain mutually exclusive.
+        if (property == nameof(UpdatePreference.IsLiked) && value)
+            dto.IsDisliked = false;
+
+        if (property == nameof(UpdatePreference.IsDisliked) && value)
+            dto.IsLiked = false;
+
+        try
+        {
+            var response = await Http.PatchAsJsonAsync(
+                "api/Games/UpdatePreference",
+                dto
+            );
+
+            if (!response.IsSuccessStatusCode)
+            {
+                throw new Exception(
+                    $"HTTP {(int)response.StatusCode}: " +
+                    await response.Content.ReadAsStringAsync()
+                );
+            }
+
+            // Keep the existing preference object synchronised.
+            if (SavedPreference != null)
+            {
+                SavedPreference.IsLiked = IsLiked;
+                SavedPreference.IsDisliked = IsDisliked;
+                SavedPreference.IsFavorite = IsFavorite;
+
+                SavedPreference.IsRefunded = IsRefunded;
+                SavedPreference.IsReviewed = IsReviewed;
+                SavedPreference.IsHidden = IsHidden;
+                SavedPreference.IsWishlisted = IsWishlisted;
+            }
+        }
+        catch (Exception ex)
+        {
+            // Roll back if saving fails.
+            IsLiked = oldLiked;
+            IsDisliked = oldDisliked;
+            IsFavorite = oldFavorite;
+
+            IsRefunded = oldRefunded;
+            IsReviewed = oldReviewed;
+            IsHidden = oldHidden;
+            IsWishlisted = oldWishlisted;
+
+            await ShowErrorAsync("You must be logged in to save preferences.");
+            return;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private void ToggleSettings()
+    {
+        isSettingsOpen = !isSettingsOpen;
+    }
 }
+
+
+
