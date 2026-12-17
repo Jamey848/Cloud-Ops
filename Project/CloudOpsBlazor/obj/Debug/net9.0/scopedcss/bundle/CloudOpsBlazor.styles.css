@@ -1613,14 +1613,19 @@ h3[b-nd650xvqjo] {
         gap: 15px;
     }
 }
+/* _content/CloudOpsBlazor/Components/Pages/Recommendations.razor.rz.scp.css */
+.games-grid[b-arvpdrfaze] {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
 /* _content/CloudOpsBlazor/Components/Pages/Shared/AppendUserSetting.razor.rz.scp.css */
 body[b-d2qt598ovl] {
 }
 /* _content/CloudOpsBlazor/Components/Pages/Shared/GameCard.razor.rz.scp.css */
-
 .game-card[b-qin5v1wy2w] {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     background: #151827;
     border: 1px solid #30234f;
     border-radius: 15px;
@@ -1631,11 +1636,6 @@ body[b-d2qt598ovl] {
     transform: translateY(-6px);
     border-color: #8b5cf6;
     box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
-}
-
-.game-cover[b-qin5v1wy2w] {
-    height: 190px;
-    background: #202438;
 }
 
 .game-cover img[b-qin5v1wy2w] {
@@ -1671,6 +1671,196 @@ body[b-d2qt598ovl] {
     font-size: 11px;
     color: #999db1;
 }
+
+
+/* Game cover needs to contain the floating buttons */
+.game-cover[b-qin5v1wy2w] {
+    height: 190px;
+    background: #202438;
+    position: relative;
+    overflow: visible;
+}
+
+/* Shared floating button styling */
+.preference-button[b-qin5v1wy2w] {
+    position: relative;
+    z-index: 3;
+    border: none;
+    outline: none;
+    background: rgba(15, 17, 30, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+    transition: all 0.2s ease;
+    opacity: 0.85;
+}
+
+    .preference-button:hover[b-qin5v1wy2w] {
+        opacity: 1;
+        transform: scale(1.12);
+        background: rgba(30, 32, 50, 0.95);
+    }
+
+    /* Favorite: top left */
+    .favorite-button[b-qin5v1wy2w] {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        z-index: 5;
+    }
+
+    /* Like and dislike: bottom left */
+    .game-actions[b-qin5v1wy2w] {
+        position: absolute;
+        bottom: 12px;
+        left: 12px;
+        display: flex;
+        gap: 9px;
+    }
+
+    /* Active states */
+    .preference-button.liked[b-qin5v1wy2w] {
+        color: #4ade80;
+        opacity: 1;
+        background: rgba(34, 197, 94, 0.18);
+        box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+    }
+
+    .preference-button.disliked[b-qin5v1wy2w] {
+        color: #fb7185;
+        opacity: 1;
+        background: rgba(239, 68, 68, 0.18);
+        box-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
+    }
+
+    .preference-button.favorite[b-qin5v1wy2w] {
+        color: #facc15;
+        opacity: 1;
+        background: rgba(250, 204, 21, 0.18);
+        box-shadow: 0 0 14px rgba(250, 204, 21, 0.3);
+    }
+
+    .preference-button:disabled[b-qin5v1wy2w] {
+        cursor: not-allowed;
+        opacity: 0.4;
+    }
+
+    .preference-error[b-qin5v1wy2w] {
+        display: block;
+        padding: 0 14px 12px;
+        color: #ef4444;
+        font-size: 12px;
+    }
+
+    .settings-button[b-qin5v1wy2w] {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 5;
+    }
+
+.game-settings-menu[b-qin5v1wy2w] {
+    position: absolute;
+    top: 48px;
+    left: 10px;
+    z-index: 20;
+    width: 200px;
+    max-height: 220px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    box-sizing: border-box;
+    background-color: #20232b;
+    color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+        /* Menu heading */
+        .game-settings-menu h4[b-qin5v1wy2w] {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        /* Individual checkbox rows */
+        .game-settings-menu label[b-qin5v1wy2w] {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 0;
+            cursor: pointer;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        /* Checkbox appearance */
+        .game-settings-menu input[type="checkbox"][b-qin5v1wy2w] {
+            cursor: pointer;
+            accent-color: #7c9cff;
+            flex-shrink: 0;
+        }
+
+        /* Optional scrollbar styling */
+        .game-settings-menu[b-qin5v1wy2w]::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .game-settings-menu[b-qin5v1wy2w]::-webkit-scrollbar-thumb {
+            background: #666;
+            border-radius: 10px;
+        }
+
+    /* Media queries for responsive design */
+    @media (max-width: 768px) {
+        .game-card[b-qin5v1wy2w] {
+            border-radius: 10px;
+        }
+
+        .game-info h3[b-qin5v1wy2w] {
+            font-size: 12px;
+        }
+
+        .game-info span[b-qin5v1wy2w] {
+            font-size: 10px;
+        }
+
+        .game-cover[b-qin5v1wy2w] {
+            height: 160px;
+        }
+
+        .preference-button[b-qin5v1wy2w] {
+            width: 34px;
+            height: 34px;
+            font-size: 17px;
+        }
+
+        .game-settings-menu[b-qin5v1wy2w] {
+            width: 180px;
+            padding: 12px;
+        }
+
+        .game-settings-menu h4[b-qin5v1wy2w] {
+            font-size: 14px;
+        }
+
+        .game-settings-menu label[b-qin5v1wy2w] {
+            font-size: 12px;
+        }
+
+        .game-settings-menu input[type="checkbox"][b-qin5v1wy2w] {
+            accent-color: #6b8eaf;
+        }
+    }
 /* _content/CloudOpsBlazor/Components/Pages/Shared/GameDetails.razor.rz.scp.css */
 
 

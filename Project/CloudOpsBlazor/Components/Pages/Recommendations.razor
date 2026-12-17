@@ -1,0 +1,116 @@
+﻿@page "/Recommendations"
+@using CloudOpsBlazor.Services
+@using Recommendations_engine
+@inject AuthService Auth
+@rendermode InteractiveServer
+@inject HttpClient Http
+@using CloudOpsBlazor.Components.Pages.Shared
+
+<PageTitle>Recommendations</PageTitle>
+
+<h1>Recommendations</h1>
+
+@if (isLoading)
+{
+    <p>Loading recommendations, please wait...</p>
+}
+else if (!isLoggedIn)
+{
+    <p>You must log in to see recommendations!</p>
+}
+else if (recommendations.Count == 0)
+{
+    <p>No recommendations found.</p>
+}
+else
+{
+    <h3>Recommended Games</h3>
+
+    <div class="games-grid">
+        @for (int i = 0; i < games.Count; i++)
+        {
+            <GameCard Game="games[i]"
+                      Rank="@(i + 1)"
+                      UserID="@Auth.UserId"
+                      IsLoggedIn="@isLoggedIn"
+                      OnGameSelected="OpenGameDetails" />
+        }
+    </div>
+}
+
+<GameDetails Game="selectedGame"
+             IsVisible="@isGameDetailsOpen"
+             OnClose="CloseGameDetails" />
+
+<p>@status</p>
+
+@code {
+    private string status = "Account component initialized...";
+    private bool isLoggedIn;
+    private bool isLoading = true;
+
+    private bool isGameDetailsOpen = false;
+    private game_card? selectedGame;
+
+    private List<GameRecommendationDto> recommendations = new();
+    private List<game_card> games = new();
+
+    private void OpenGameDetails(game_card game)
+    {
+        selectedGame = game;
+        isGameDetailsOpen = true;
+    }
+
+    private void CloseGameDetails()
+    {
+        isGameDetailsOpen = false;
+        selectedGame = null;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            isLoggedIn = await Auth.LoadUser();
+
+            if (!isLoggedIn)
+            {
+                status = "Not logged in.";
+                return;
+            }
+
+            status = "Fetching recommendations...";
+
+            var response = await Http.GetFromJsonAsync<List<GameRecommendationDto>>(
+                $"api/Games/Recommendations?userId={Uri.EscapeDataString(Auth.UserId!)}"
+            );
+
+            recommendations = (response ?? new())
+                .Where(game => game.FinalScore != 0)
+                .ToList();
+
+            games = recommendations.Select(r => new game_card
+            {
+                Appid = r.AppId,
+                Name = r.Name,
+                Header_image = r.HeaderImage
+            }).ToList();
+
+            status = $"Successfully loaded {recommendations.Count} recommendations!";
+        }
+        catch (Exception ex)
+        {
+            status = $"ERROR: {ex.Message}";
+            Console.WriteLine($"ACCOUNT ERROR: {ex}");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+}
+

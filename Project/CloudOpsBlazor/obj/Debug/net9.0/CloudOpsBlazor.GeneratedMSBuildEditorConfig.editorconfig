@@ -32,10 +32,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Weather.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xXZWF0aGVyLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Routes.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xSb3V0ZXMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
@@ -91,6 +87,10 @@ build_metadata.AdditionalFiles.CssScope = b-oqioa4tpd8
 [C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-og9lth152u
+
+[C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Recommendations.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xSZWNvbW1lbmRhdGlvbnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-arvpdrfaze
 
 [C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Shared/AppendUserSetting.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTaGFyZWRcQXBwZW5kVXNlclNldHRpbmcucmF6b3I=

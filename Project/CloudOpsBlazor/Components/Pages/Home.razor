@@ -76,8 +76,15 @@
 
                 @for (int i = 0; i < Math.Min(games.Count, 20); i++)
                 {
+                    var preference = userPreferences.FirstOrDefault(
+                    p => p.AppID == games[i].Appid
+                    );
+
                     <GameCard Game="games[i]"
                               Rank="@(i + 1)"
+                              UserID="@userId"
+                              IsLoggedIn="@isLoggedIn"
+                              SavedPreference="preference"
                               OnGameSelected="OpenGameDetails" />
                 }
 
@@ -105,7 +112,7 @@
     <UserRegister IsVisible="@isRegisterOpen"
                   OnClose="CloseRegister" />
 
-    <button @onclick="CheckIt">Click</button>
+    <button @onclick="IsLogged">Click</button>
 
 </div>
 
@@ -116,9 +123,15 @@
     public bool isLoginOpen = false;
     private game_card? selectedGame;
     public bool isRegisterOpen = false;
+    private string? userId;
+    private bool isLoggedIn;
+
+    private List<UpdatePreference> userPreferences = new();
 
     protected override async Task OnInitializedAsync()
     {
+        await RefreshUserState();
+
         try
         {
             games = await Http.GetFromJsonAsync<List<game_card>>("api/Games")
@@ -126,7 +139,7 @@
         }
         catch (Exception ex)
         {
-            errorMessage = ex.Message;
+            errorMessage = $"Could not load games: {ex.Message}";
             games = new List<game_card>();
         }
     }
@@ -146,9 +159,11 @@
         isLoginOpen = true;
     }
 
-    private void CloseLogin()
+    private async Task CloseLogin()
     {
         isLoginOpen = false;
+
+        await RefreshUserState();
     }
 
     private void OpenGameDetails(game_card game)
@@ -163,8 +178,56 @@
         selectedGame = null;
     }
 
-    private async void CheckIt()
+    private async Task IsLogged()
     {
-        await Auth.CheckStorage();
+        string stuff = await Auth.CheckStorage();
+    }
+
+    private async Task RefreshUserState()
+    {
+        // Authentication
+        try
+        {
+            userId = await Auth.CheckStorage();
+            isLoggedIn = !string.IsNullOrWhiteSpace(userId);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"AUTH ERROR: {ex.Message}");
+            userId = null;
+            isLoggedIn = false;
+        }
+
+        Console.WriteLine("===== HOME AUTH CHECK =====");
+        Console.WriteLine($"UserID: {userId ?? "NULL"}");
+        Console.WriteLine($"IsLoggedIn: {isLoggedIn}");
+        Console.WriteLine("===========================");
+
+        // Preferences
+        userPreferences = new();
+
+        if (isLoggedIn)
+        {
+            try
+            {
+                var url = $"api/Games/Preferences/{Uri.EscapeDataString(userId!)}";
+
+                var response = await Http.GetAsync(url);
+
+                Console.WriteLine($"GET preferences: {(int)response.StatusCode}");
+
+                response.EnsureSuccessStatusCode();
+
+                userPreferences =
+                    await response.Content.ReadFromJsonAsync<List<UpdatePreference>>()
+                    ?? new();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"PREFERENCES ERROR: {ex.Message}");
+            }
+        }
+
+        await InvokeAsync(StateHasChanged);
     }
 }

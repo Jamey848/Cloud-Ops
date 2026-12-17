@@ -3,36 +3,108 @@
   "WorkspaceRootPath": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\controllers\\authenticationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:controllers\\authenticationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\controllers\\gamescontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:controllers\\gamescontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\game_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\game_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\gamerecommendationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\gamerecommendationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\game_features.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\game_features.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\controllers\\recommendationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:controllers\\recommendationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\preferences.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\preferences.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\updatepreference.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\updatepreference.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\user_tag_preferences.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\user_tag_preferences.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\game_genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\game_genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\recommendations\\userprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\recommendations\\userprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\recommendations\\recresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\recommendations\\recresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\recommendations\\gameprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\recommendations\\gameprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\game_categories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\game_categories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\game_tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\game_tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\game_price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\game_price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\game.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\game.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\categories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\categories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\game_tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\game_tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\controllers\\authenticationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:controllers\\authenticationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\expl_filterrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -45,22 +117,6 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Cloud \u0026 Ops Github\\Cloud-Ops-project\\DTO\\game_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\game_genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\game_genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\game_tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\game_tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\game_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\game_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\detailed_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\detailed_card.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -69,24 +125,8 @@
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\game_popularity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\game_price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\game_price.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\popularity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\popularity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\tags.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:models\\genres.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\dto\\game_tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|solutionrelative:dto\\game_tag.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5241E782-B2C7-5FA3-3AA3-7F14F28C8B3E}|Recommendation_engine.csproj|c:\\users\\jamey\\vakken jaar 3\\semester 1\\cloud \u0026 ops\\fixed cloud \u0026 ops github\\project\\blazor_api\\models\\screenshots.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -112,201 +152,164 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AuthenticationController.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\AuthenticationController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthenticationController.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\AuthenticationController.cs",
-              "RelativeToolTip": "Controllers\\AuthenticationController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "GameRecommendationDto.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\GameRecommendationDto.cs",
+              "RelativeDocumentMoniker": "DTO\\GameRecommendationDto.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\GameRecommendationDto.cs",
+              "RelativeToolTip": "DTO\\GameRecommendationDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T13:14:42.379Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-11T18:47:55.919Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "categories.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\categories.cs",
-              "RelativeDocumentMoniker": "models\\categories.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\categories.cs",
-              "RelativeToolTip": "models\\categories.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwA0AAAAyAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "game_features.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_features.cs",
+              "RelativeDocumentMoniker": "models\\game_features.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_features.cs",
+              "RelativeToolTip": "models\\game_features.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAkAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T20:04:26.83Z"
+              "WhenOpened": "2026-12-06T16:55:23.725Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "game_categories.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_categories.cs",
-              "RelativeDocumentMoniker": "models\\game_categories.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_categories.cs",
-              "RelativeToolTip": "models\\game_categories.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "RecommendationController.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\RecommendationController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RecommendationController.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\RecommendationController.cs",
+              "RelativeToolTip": "Controllers\\RecommendationController.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T20:04:14.498Z"
+              "WhenOpened": "2026-12-06T15:34:25.385Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-12T15:16:17.199Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "GamesControllers.cs",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\GamesControllers.cs",
               "RelativeDocumentMoniker": "Controllers\\GamesControllers.cs",
               "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\GamesControllers.cs",
               "RelativeToolTip": "Controllers\\GamesControllers.cs",
-              "ViewState": "AgIAADsAAAAAAAAAAAAgwDwAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAALIBAAAAAAAAAAAmwM0BAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T09:41:10.009Z"
+              "WhenOpened": "2026-10-31T09:41:10.009Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "detailed_card.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\detailed_card.cs",
-              "RelativeDocumentMoniker": "DTO\\detailed_card.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\detailed_card.cs",
-              "RelativeToolTip": "DTO\\detailed_card.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T20:14:21.976Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AppDBContext.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\AppDBContext.cs",
-              "RelativeDocumentMoniker": "AppDBContext.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\AppDBContext.cs",
-              "RelativeToolTip": "AppDBContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T09:40:49.101Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAQwCUAAABFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T09:37:56.704Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "appuser.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\appuser.cs",
-              "RelativeDocumentMoniker": "models\\appuser.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\appuser.cs",
-              "RelativeToolTip": "models\\appuser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-21T13:18:09.016Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 9,
               "Title": "tags.cs",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\tags.cs",
               "RelativeDocumentMoniker": "models\\tags.cs",
               "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\tags.cs",
               "RelativeToolTip": "models\\tags.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAIBJwA0AAAAsAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-11T20:03:50.222Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "game_tag.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_tag.cs",
-              "RelativeDocumentMoniker": "DTO\\game_tag.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_tag.cs",
-              "RelativeToolTip": "DTO\\game_tag.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAoAAAAAAAAAA==",
+              "DocumentIndex": 7,
+              "Title": "UpdatePreference.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\UpdatePreference.cs",
+              "RelativeDocumentMoniker": "DTO\\UpdatePreference.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\UpdatePreference.cs",
+              "RelativeToolTip": "DTO\\UpdatePreference.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T20:31:51.087Z"
+              "WhenOpened": "2026-12-03T18:48:00.399Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Game_price.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_price.cs",
-              "RelativeDocumentMoniker": "DTO\\Game_price.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_price.cs",
-              "RelativeToolTip": "DTO\\Game_price.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAqwA0AAAAFAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "game_card.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_card.cs",
+              "RelativeDocumentMoniker": "DTO\\game_card.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_card.cs",
+              "RelativeToolTip": "DTO\\game_card.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T19:03:14.059Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Game_popularity.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_popularity.cs",
-              "RelativeDocumentMoniker": "DTO\\Game_popularity.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_popularity.cs",
-              "RelativeToolTip": "DTO\\Game_popularity.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T19:03:37.174Z"
+              "WhenOpened": "2026-10-31T10:01:22.405Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
-              "Title": "Expl_FilterRequest.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Expl_FilterRequest.cs",
-              "RelativeDocumentMoniker": "DTO\\Expl_FilterRequest.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Expl_FilterRequest.cs",
-              "RelativeToolTip": "DTO\\Expl_FilterRequest.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA4AAAAAAAAAA==",
+              "Title": "user_tag_preferences.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\user_tag_preferences.cs",
+              "RelativeDocumentMoniker": "models\\user_tag_preferences.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\user_tag_preferences.cs",
+              "RelativeToolTip": "models\\user_tag_preferences.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-15T09:00:18.894Z"
+              "WhenOpened": "2026-12-11T12:05:10.516Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "game_tags.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_tags.cs",
-              "RelativeDocumentMoniker": "models\\game_tags.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_tags.cs",
-              "RelativeToolTip": "models\\game_tags.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAYwBgAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "appuser.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\appuser.cs",
+              "RelativeDocumentMoniker": "models\\appuser.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\appuser.cs",
+              "RelativeToolTip": "models\\appuser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T20:03:35.444Z"
+              "WhenOpened": "2026-11-21T13:18:09.016Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "genres.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\genres.cs",
-              "RelativeDocumentMoniker": "models\\genres.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\genres.cs",
-              "RelativeToolTip": "models\\genres.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAIBJwA0AAAAuAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "preferences.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\preferences.cs",
+              "RelativeDocumentMoniker": "models\\preferences.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\preferences.cs",
+              "RelativeToolTip": "models\\preferences.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADAAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T20:03:14.177Z"
+              "WhenOpened": "2026-12-03T17:05:03.134Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AppDBContext.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\AppDBContext.cs",
+              "RelativeDocumentMoniker": "AppDBContext.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\AppDBContext.cs",
+              "RelativeToolTip": "AppDBContext.cs",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAwwIYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T09:40:49.101Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAwwBkAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-31T09:37:56.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "recresult.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\recommendations\\recresult.cs",
+              "RelativeDocumentMoniker": "models\\recommendations\\recresult.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\recommendations\\recresult.cs",
+              "RelativeToolTip": "models\\recommendations\\recresult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:58:10.396Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "game_genres.cs",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_genres.cs",
               "RelativeDocumentMoniker": "models\\game_genres.cs",
@@ -318,19 +321,115 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "screenshots.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\screenshots.cs",
-              "RelativeDocumentMoniker": "models\\screenshots.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\screenshots.cs",
-              "RelativeToolTip": "models\\screenshots.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAiwBIAAAAnAAAAAAAAAA==",
+              "DocumentIndex": 13,
+              "Title": "userprofile.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\recommendations\\userprofile.cs",
+              "RelativeDocumentMoniker": "models\\recommendations\\userprofile.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\recommendations\\userprofile.cs",
+              "RelativeToolTip": "models\\recommendations\\userprofile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-11T20:02:27.723Z"
+              "WhenOpened": "2026-12-06T15:45:15.354Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
+              "Title": "gameprofile.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\recommendations\\gameprofile.cs",
+              "RelativeDocumentMoniker": "models\\recommendations\\gameprofile.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\recommendations\\gameprofile.cs",
+              "RelativeToolTip": "models\\recommendations\\gameprofile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-06T15:32:50.309Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "game_categories.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_categories.cs",
+              "RelativeDocumentMoniker": "models\\game_categories.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_categories.cs",
+              "RelativeToolTip": "models\\game_categories.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T20:04:14.498Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "game_tag.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_tag.cs",
+              "RelativeDocumentMoniker": "DTO\\game_tag.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_tag.cs",
+              "RelativeToolTip": "DTO\\game_tag.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T20:31:51.087Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Game_price.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_price.cs",
+              "RelativeDocumentMoniker": "DTO\\Game_price.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_price.cs",
+              "RelativeToolTip": "DTO\\Game_price.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T19:03:14.059Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "game.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game.cs",
+              "RelativeDocumentMoniker": "models\\game.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game.cs",
+              "RelativeToolTip": "models\\game.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAYwEYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T18:40:30.496Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "categories.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\categories.cs",
+              "RelativeDocumentMoniker": "models\\categories.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\categories.cs",
+              "RelativeToolTip": "models\\categories.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T20:04:26.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "genres.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\genres.cs",
+              "RelativeDocumentMoniker": "models\\genres.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\genres.cs",
+              "RelativeToolTip": "models\\genres.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T20:03:14.177Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "game_tags.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_tags.cs",
+              "RelativeDocumentMoniker": "models\\game_tags.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\game_tags.cs",
+              "RelativeToolTip": "models\\game_tags.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAxwBgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T20:03:35.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
               "Title": "price.cs",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\price.cs",
               "RelativeDocumentMoniker": "models\\price.cs",
@@ -342,7 +441,79 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 29,
+              "Title": "detailed_card.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\detailed_card.cs",
+              "RelativeDocumentMoniker": "DTO\\detailed_card.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\detailed_card.cs",
+              "RelativeToolTip": "DTO\\detailed_card.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T20:14:21.976Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-12T15:16:17.199Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AuthenticationController.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\AuthenticationController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthenticationController.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Controllers\\AuthenticationController.cs",
+              "RelativeToolTip": "Controllers\\AuthenticationController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-21T13:14:42.379Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Game_popularity.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_popularity.cs",
+              "RelativeDocumentMoniker": "DTO\\Game_popularity.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Game_popularity.cs",
+              "RelativeToolTip": "DTO\\Game_popularity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T19:03:37.174Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Expl_FilterRequest.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Expl_FilterRequest.cs",
+              "RelativeDocumentMoniker": "DTO\\Expl_FilterRequest.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\Expl_FilterRequest.cs",
+              "RelativeToolTip": "DTO\\Expl_FilterRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-15T09:00:18.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "screenshots.cs",
+              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\screenshots.cs",
+              "RelativeDocumentMoniker": "models\\screenshots.cs",
+              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\screenshots.cs",
+              "RelativeToolTip": "models\\screenshots.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAiwBIAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T20:02:27.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
               "Title": "popularity.cs",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\models\\popularity.cs",
               "RelativeDocumentMoniker": "models\\popularity.cs",
@@ -354,7 +525,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 33,
               "Title": "Recommendation_engine.http",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\Recommendation_engine.http",
               "RelativeDocumentMoniker": "Recommendation_engine.http",
@@ -366,7 +537,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 27,
               "Title": "MainLayout.razor.css",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Cloud \u0026 Ops Github\\Cloud-Ops-project\\cloudops_blazor_project\\Components\\Layout\\MainLayout.razor.css",
               "RelativeDocumentMoniker": "..\\..\\..\\Cloud \u0026 Ops Github\\Cloud-Ops-project\\cloudops_blazor_project\\Components\\Layout\\MainLayout.razor.css",
@@ -378,19 +549,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "game_card.cs",
-              "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_card.cs",
-              "RelativeDocumentMoniker": "DTO\\game_card.cs",
-              "ToolTip": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Fixed Cloud \u0026 Ops Github\\Project\\blazor_API\\DTO\\game_card.cs",
-              "RelativeToolTip": "DTO\\game_card.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-31T10:01:22.405Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 28,
               "Title": "game_card.cs",
               "DocumentMoniker": "C:\\Users\\jamey\\Vakken jaar 3\\Semester 1\\Cloud \u0026 Ops\\Cloud \u0026 Ops Github\\Cloud-Ops-project\\DTO\\game_card.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\Cloud \u0026 Ops Github\\Cloud-Ops-project\\DTO\\game_card.cs",

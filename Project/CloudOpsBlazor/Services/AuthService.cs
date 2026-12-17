@@ -145,7 +145,7 @@ namespace CloudOpsBlazor.Services
             }
         }
 
-        public async Task CheckStorage()
+        public async Task<string> CheckStorage()
         {
             var result = await _storage.GetAsync<string>("UserId");
 
@@ -153,8 +153,14 @@ namespace CloudOpsBlazor.Services
             Console.WriteLine($"Success: {result.Success}");
             Console.WriteLine($"UserId: {result.Value ?? "NULL"}");
             Console.WriteLine("===================================");
+
+            if (!result.Success)
+                return null;
+
+            return result.Value;
         }
     }
+
 
     /*public class AuthService
     {
