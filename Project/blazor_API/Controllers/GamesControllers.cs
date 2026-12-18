@@ -17,6 +17,49 @@ namespace Recommendations_engine
         private readonly AppDbContext _context;
         private readonly RecommendationService _recommendationService;
 
+
+        private class GameFeatureRow
+        {
+            public long AppId { get; set; }
+            public int TagId { get; set; }
+            public double NormalizedScore { get; set; }
+        }
+
+        private class GameGroup
+        {
+            public List<GameRecommendationDto> Games { get; set; }
+                = new();
+
+            // Sum of feature vectors belonging to this group.
+            public Dictionary<int, double> FeatureSums { get; set; }
+                = new();
+
+            public void AddGame(
+                GameRecommendationDto game,
+                Dictionary<int, double> vector)
+            {
+                Games.Add(game);
+
+                foreach (var feature in vector)
+                {
+                    if (FeatureSums.ContainsKey(feature.Key))
+                        FeatureSums[feature.Key] += feature.Value;
+                    else
+                        FeatureSums[feature.Key] = feature.Value;
+                }
+            }
+        }
+
+        private class GroupAllocation
+        {
+            public GameGroup Group { get; set; }
+
+            public int Count { get; set; }
+
+            public double Remainder { get; set; }
+        }
+
+
         public GamesController(
             AppDbContext context,
             RecommendationService recommendationService)
@@ -409,99 +452,256 @@ namespace Recommendations_engine
             return Ok(preferences);
         }
 
+
         [HttpGet("Recommendations")]
         public async Task<ActionResult<List<GameRecommendationDto>>> GetRecommendations(
             [FromQuery] string userId)
         {
-            // Get the authenticated user's ID
-
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
 
             const string sql = """
-                WITH user_vector AS (
-                    SELECT tag_id, score
-                    FROM user_tag_preferences
-                    WHERE user_id = @UserId
-                      AND ABS(score) > 0.000000000001
-                ),
+        WITH user_vector AS (
+            SELECT tag_id, score
+            FROM user_tag_preferences
+            WHERE user_id = @UserId
+              AND ABS(score) > 0.000000000001
+        ),
 
-                user_norm AS (
-                    SELECT SQRT(SUM(score * score)) AS magnitude
-                    FROM user_vector
-                ),
+        user_norm AS (
+            SELECT SQRT(SUM(score * score)) AS magnitude
+            FROM user_vector
+        ),
 
-                game_norms AS (
-                    SELECT
-                        appid,
-                        SQRT(SUM(normalized_score * normalized_score)) AS magnitude
-                    FROM game_features
-                    GROUP BY appid
-                ),
+        game_norms AS (
+            SELECT
+                appid,
+                SQRT(SUM(normalized_score * normalized_score)) AS magnitude
+            FROM game_features
+            GROUP BY appid
+        ),
 
-                dot_products AS (
-                    SELECT
-                        gf.appid,
-                        SUM(uv.score * gf.normalized_score) AS dot_product
-                    FROM game_features gf
-                    JOIN user_vector uv
-                        ON uv.tag_id = gf.tag_id
-                    GROUP BY gf.appid
-                ),
+        dot_products AS (
+            SELECT
+                gf.appid,
+                SUM(uv.score * gf.normalized_score) AS dot_product
+            FROM game_features gf
+            JOIN user_vector uv
+                ON uv.tag_id = gf.tag_id
+            GROUP BY gf.appid
+        ),
 
-                similarities AS (
-                    SELECT
-                        dp.appid,
-                        dp.dot_product /
-                        NULLIF(un.magnitude * gn.magnitude, 0)
-                            AS cosine_similarity
-                    FROM dot_products dp
-                    CROSS JOIN user_norm un
-                    JOIN game_norms gn
-                        ON gn.appid = dp.appid
-                    WHERE un.magnitude > 0
-                )
+        similarities AS (
+            SELECT
+                dp.appid,
+                dp.dot_product /
+                NULLIF(un.magnitude * gn.magnitude, 0)
+                    AS cosine_similarity
+            FROM dot_products dp
+            CROSS JOIN user_norm un
+            JOIN game_norms gn
+                ON gn.appid = dp.appid
+            WHERE un.magnitude > 0
+        )
 
-                SELECT
-                    g.appid AS "AppId",
-                    g.name AS "Name",
-                    g.header_image AS "HeaderImage",
-                    s.cosine_similarity AS "CosineSimilarity",
-                    g.composite_score AS "CompositeScore",
+        SELECT
+            g.appid AS "AppId",
+            g.name AS "Name",
+            g.header_image AS "HeaderImage",
+            s.cosine_similarity AS "CosineSimilarity",
+            g.composite_score AS "CompositeScore",
 
-                    (
-                        0.8 * s.cosine_similarity +
-                        0.2 * g.composite_score
-                    ) AS "FinalScore"
+            (
+                0.8 * s.cosine_similarity +
+                0.2 * g.composite_score
+            ) AS "FinalScore"
 
-                FROM similarities s
-                JOIN games g
-                    ON g.appid = s.appid
+        FROM similarities s
+        JOIN games g
+            ON g.appid = s.appid
 
-                WHERE s.cosine_similarity >= @MinimumSimilarity
+        WHERE s.cosine_similarity >= @MinimumSimilarity
 
-                  AND NOT EXISTS (
-                      SELECT 1
-                      FROM preferences p
-                      WHERE p.app_id = g.appid
-                        AND p.user_id = @UserId
-                  )
+          AND NOT EXISTS (
+              SELECT 1
+              FROM preferences p
+              WHERE p.app_id = g.appid
+                AND p.user_id = @UserId
+          )
 
-                ORDER BY "FinalScore" DESC
-                LIMIT 60;
-                """;
+        ORDER BY "FinalScore" DESC
+        LIMIT 500;
+        """;
 
             var connection = _context.Database.GetDbConnection();
 
-            var recommendations = await connection.QueryAsync<GameRecommendationDto>(
-                sql,
-                new
-                {
-                    UserId = userId,
-                    MinimumSimilarity = 0.30
-                });
+            // STEP 1: Retrieve the top 500 personalized recommendations.
 
-            return Ok(recommendations.ToList());
+            var recommendations = (await connection
+                .QueryAsync<GameRecommendationDto>(
+                    sql,
+                    new
+                    {
+                        UserId = userId,
+                        MinimumSimilarity = 0.30
+                    }))
+                .ToList();
+
+            if (recommendations.Count == 0)
+                return Ok(recommendations);
+
+            // STEP 2: Retrieve feature vectors for all 500 games.
+
+            const string featureSql = """
+        SELECT
+            appid AS "AppId",
+            tag_id AS "TagId",
+            normalized_score AS "NormalizedScore"
+        FROM game_features
+        WHERE appid = ANY(@AppIds);
+        """;
+
+            var appIds = recommendations
+                .Select(g => g.AppId)
+                .ToArray();
+
+            var features = await connection.QueryAsync<GameFeatureRow>(
+                featureSql,
+                new { AppIds = appIds });
+
+            // Group features by game ID.
+
+            var gameVectors = features
+            .GroupBy(f => f.AppId)
+            .ToDictionary(
+                g => g.Key,
+                g => g.GroupBy(f => f.TagId)
+                      .ToDictionary(
+                          t => t.Key,
+                          t => t.Sum(x => x.NormalizedScore)
+                      )
+            );
+
+            // STEP 3: Group similar games together.
+
+            var groups = new List<GameGroup>();
+
+            const double similarityThreshold = 0.70;
+
+            // Recommendations are already sorted by FinalScore DESC.
+
+            foreach (var game in recommendations)
+            {
+                if (!gameVectors.TryGetValue(game.AppId, out var vector))
+                    vector = new Dictionary<int, double>();
+
+                GameGroup bestGroup = null;
+                double bestSimilarity = similarityThreshold;
+
+                foreach (var group in groups)
+                {
+                    double similarity = CalculateCosineSimilarity(
+                        vector,
+                        group.FeatureSums
+                    );
+
+                    if (similarity > bestSimilarity)
+                    {
+                        bestSimilarity = similarity;
+                        bestGroup = group;
+                    }
+                }
+
+                // If a sufficiently similar group exists, join it.
+                if (bestGroup != null)
+                {
+                    bestGroup.AddGame(game, vector);
+                }
+                else
+                {
+                    // Otherwise, create a new group.
+                    var newGroup = new GameGroup();
+                    newGroup.AddGame(game, vector);
+
+                    groups.Add(newGroup);
+                }
+            }
+
+            // STEP 4: Allocate 100 recommendation slots proportionally
+            // according to each group's share of the 500 games.
+
+            int targetCount = Math.Min(100, recommendations.Count);
+
+            var allocations = groups.Select(group =>
+            {
+                double exactAllocation =
+                    (double)group.Games.Count / recommendations.Count
+                    * targetCount;
+
+                return new GroupAllocation
+                {
+                    Group = group,
+                    Count = (int)Math.Floor(exactAllocation),
+                    Remainder = exactAllocation - Math.Floor(exactAllocation)
+                };
+            }).ToList();
+
+            // Distribute remaining slots using the largest remainders.
+
+            int remainingSlots = targetCount -
+                allocations.Sum(a => a.Count);
+
+            foreach (var allocation in allocations
+                .OrderByDescending(a => a.Remainder)
+                .Take(remainingSlots))
+            {
+                allocation.Count++;
+            }
+
+            // STEP 5: Select the highest-scoring games from each group.
+
+            var finalRecommendations = allocations
+                .SelectMany(a => a.Group.Games
+                    .OrderByDescending(g => g.FinalScore)
+                    .Take(a.Count))
+                .OrderByDescending(g => g.FinalScore)
+                .ToList();
+
+            return Ok(finalRecommendations);
         }
+
+
+        private static double CalculateCosineSimilarity(
+            Dictionary<int, double> vectorA,
+            Dictionary<int, double> vectorB)
+        {
+            double dotProduct = 0;
+            double magnitudeA = 0;
+            double magnitudeB = 0;
+
+            foreach (var value in vectorA.Values)
+                magnitudeA += value * value;
+
+            foreach (var value in vectorB.Values)
+                magnitudeB += value * value;
+
+            foreach (var feature in vectorA)
+            {
+                if (vectorB.TryGetValue(feature.Key, out double valueB))
+                {
+                    dotProduct += feature.Value * valueB;
+                }
+            }
+
+            double denominator =
+                Math.Sqrt(magnitudeA) * Math.Sqrt(magnitudeB);
+
+            if (denominator == 0)
+                return 0;
+
+            return dotProduct / denominator;
+        }
+
+
     }
 }

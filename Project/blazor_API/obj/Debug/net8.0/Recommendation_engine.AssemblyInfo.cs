@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Recommendation_engine")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a29e0cc3b00c1f67206683a441fcc87f50492491")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bdc5e33018646e00194ce79cf27a7af8214de4aa")]
 [assembly: System.Reflection.AssemblyProductAttribute("Recommendation_engine")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Recommendation_engine")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
