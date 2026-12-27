@@ -11,6 +11,17 @@
 
 <div class="home-page">
 
+    <!-- ACCOUNT BUTTONS -->
+    <div class="home-account-actions">
+        <button class="home-login-btn" @onclick="OpenLogin">
+            Login
+        </button>
+
+        <button class="home-register-btn" @onclick="OpenRegister">
+            Create Account <span>→</span>
+        </button>
+    </div>
+
     <!-- HERO SECTION -->
     <section class="hero-section">
         @if (games != null && games.Count > 0)
@@ -27,7 +38,7 @@
                     Or if you have a bit more of an 'aquired taste': check out the discover page with over <span>40.000</span> games waiting for you.
                 </p>
 
-                <NavLink href="/discover" class="gaming-button">
+                <NavLink href="/explorer" class="gaming-button">
                     Explore new games!
                 </NavLink>
             </div>
@@ -49,10 +60,6 @@
                 <span class="section-tag">THE COMMUNITY'S FAVOURITES</span>
                 <h2>Top 20 Rated Games</h2>
             </div>
-
-            <NavLink href="/top-100" class="view-all">
-                View All →
-            </NavLink>
         </div>
 
         @if (games == null)
@@ -93,13 +100,6 @@
 
     </section>
 
-    <button @onclick="OpenLogin">
-        Login check</button>
-
-    <button @onclick="OpenRegister">
-        Register
-    </button>
-
     <GameDetails 
                 Game="selectedGame"
                 IsVisible="@isGameDetailsOpen"
@@ -111,8 +111,6 @@
 
     <UserRegister IsVisible="@isRegisterOpen"
                   OnClose="CloseRegister" />
-
-    <button @onclick="IsLogged">Click</button>
 
 </div>
 

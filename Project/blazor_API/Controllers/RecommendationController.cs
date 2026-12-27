@@ -4,7 +4,7 @@ using Recommendations_engine;
 
 namespace Recommendation_engine.Controllers
 {
-    public class RecommendationService
+    public class RecommendationService // Was supposed to be then endpoint for recommendations, got moved to games controller instead.
     {
         private readonly AppDbContext _context;
 

@@ -1,6 +1,6 @@
 ﻿namespace CloudOpsBlazor.Components
 {
-    public class DetailedGameDto
+    public class DetailedGameDto // The thing that is revealed upon clicking on a game card.
     {
         // Basic information
         public long AppId { get; set; }
@@ -33,5 +33,6 @@
         public Game_price? PriceDTO { get; set; }
         /*public Popularity Popularity { get; set; }
         public Price Prices { get; set; }*/ // Let this be known as a 'BFM', or in other words: 'A BIG FREAKING MISTAKE'
+        // Ow ow, let me guess. You initialized a class which referenced this class which referenced that class and just creates a loop of references and confusion that crashed the script. Classic one.
     }
 }

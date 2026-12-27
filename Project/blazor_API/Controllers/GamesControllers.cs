@@ -10,12 +10,12 @@ using System.Security.Claims;
 
 namespace Recommendations_engine
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class GamesController : ControllerBase
+    [ApiController] // This really just tells the program that this class is an API controller: and that standard api checks (like API responses) must be included. You therefore don't have to include any of the status-checking code yourself.
+    [Route("api/[controller]")] // Define the API route. "Controller" is stripped away from your class name. So "GamesController" becomes "Games".
+    public class GamesController : ControllerBase // ControllerBase provides functions like return Ok(object).
     {
-        private readonly AppDbContext _context;
-        private readonly RecommendationService _recommendationService;
+        private readonly AppDbContext _context; // => Dependancy injection: AppDbContext.
+        private readonly RecommendationService _recommendationService; // Also make it available to other methods in this class!!
 
 
         private class GameFeatureRow
@@ -105,7 +105,7 @@ namespace Recommendations_engine
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> Get_Specific_Game(int id)
+        public async Task<IActionResult> Get_Specific_Game(int id) // IActionResult because it could be a game object or a 404 not found.
         {
             // 1. Grab the connection directly from your existing EF context
             using var connection = _context.Database.GetDbConnection();
@@ -125,7 +125,7 @@ namespace Recommendations_engine
         }
 
         [HttpGet("details/{appId:long}")]
-        public async Task<ActionResult<DetailedGameDto>> GetGame(long appId)
+        public async Task<ActionResult<DetailedGameDto>> GetGame(long appId) // Task = asynchronous.
         {
             var dto = await _context.Games
                 .AsNoTracking()
@@ -202,13 +202,14 @@ namespace Recommendations_engine
         {
             var query = _context.Games
                 .AsNoTracking()
-                .AsQueryable();
+                .AsQueryable(); // makes the result available as an IQueryable<T>
+                                // IQueryable<T> = An IQueryable represents a query that can be built up before it is executed.
 
             // Search by name
             if (!string.IsNullOrWhiteSpace(request.Searchname))
             {
                 query = query.Where(g =>
-                    g.Name.Contains(request.Searchname));
+                    EF.Functions.ILike(g.Name, $"%{request.Searchname}%"));
             }
 
             // Filter by AppID
@@ -245,20 +246,10 @@ namespace Recommendations_engine
                         request.TagIds.Contains(gt.TagId.Value)));
             }
 
-            // Filter by minimum price
-            if (request.MinPrice.HasValue)
-            {
-                query = query.Where(g =>
-                    g.Price != null &&
-                    g.Price.FinalPrice >= request.MinPrice.Value);
-            }
-
             var games = await query
                 .Include(g => g.GameGenres)
                 .Include(g => g.GameTags)
                 .Include(g => g.GameCategories)
-                .Include(g => g.Popularity)
-                .Include(g => g.Price)
                 .AsSplitQuery()
                 .ToListAsync();
 
@@ -279,13 +270,13 @@ namespace Recommendations_engine
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
-            // 1. Find the existing game preference
+            // Find the existing game preference
             var preference = await _context.Preferences
                 .FirstOrDefaultAsync(p =>
                     p.AppID == dto.AppID &&
                     p.UserID == dto.UserID);
 
-            // 2. Create it if it doesn't exist
+            // Create it if it doesn't exist
             if (preference == null)
             {
                 preference = new Preferences
@@ -297,10 +288,10 @@ namespace Recommendations_engine
                 _context.Preferences.Add(preference);
             }
 
-            // 3. Calculate the previous interaction strength
+            // Calculate the previous interaction strength
             double oldStrength = CalculateFeedbackStrength(preference);
 
-            // 4. Apply the PATCH
+            // Apply the PATCH
             if (dto.IsLiked.HasValue)
                 preference.IsLiked = dto.IsLiked.Value;
 
@@ -325,13 +316,13 @@ namespace Recommendations_engine
             if (dto.HoursPlayed.HasValue)
                 preference.HoursPlayed = dto.HoursPlayed.Value;
 
-            // 5. Calculate the new interaction strength
+            // Calculate the new interaction strength
             double newStrength = CalculateFeedbackStrength(preference);
 
-            // Only distribute the difference!
+            // Only distribute the difference! Otherwise you would be taking an old preference into account.
             double feedbackDelta = newStrength - oldStrength;
 
-            // 6. Only update the user vector if the feedback changed
+            // Only update the user vector if the feedback changed
             if (feedbackDelta != 0)
             {
                 // Retrieve this game's feature vector
@@ -359,7 +350,7 @@ namespace Recommendations_engine
                                 tagIds.Contains(p.TagID))
                             .ToDictionaryAsync(p => p.TagID);
 
-                        // 7. Distribute feedback across the game's tags
+                        // Distribute feedback across the game's tags. This is important because our game feature's normalized score doesn't always sum to 1. That's a problem because it would otherwise lose feedbackstrenght.
                         foreach (var feature in gameFeatures)
                         {
                             double normalizedWeight =
@@ -386,14 +377,14 @@ namespace Recommendations_engine
                                 _context.UserPreferences.Add(userTag);
                             }
 
-                            // 8. Calculate the bounded preference score
+                            // Calculate the bounded preference score. Tanh is usefull here to calculate a score with deminishing returns. Your first 4 liked RPG games will sway this score heavily, but add another 20 and the added score is close to 0.
                             userTag.Score = Math.Tanh(userTag.RawScore / 2.0);
                         }
                     }
                 }
             }
 
-            // 9. Save both changes together
+            // Save both changes together
             await _context.SaveChangesAsync();
 
             await transaction.CommitAsync();
@@ -535,7 +526,7 @@ namespace Recommendations_engine
 
             var connection = _context.Database.GetDbConnection();
 
-            // STEP 1: Retrieve the top 500 personalized recommendations.
+            // Retrieve the top 500 personalized recommendations.
 
             var recommendations = (await connection
                 .QueryAsync<GameRecommendationDto>(
@@ -550,7 +541,7 @@ namespace Recommendations_engine
             if (recommendations.Count == 0)
                 return Ok(recommendations);
 
-            // STEP 2: Retrieve feature vectors for all 500 games.
+            // Retrieve feature vectors for all 500 games.
 
             const string featureSql = """
         SELECT
@@ -582,7 +573,7 @@ namespace Recommendations_engine
                       )
             );
 
-            // STEP 3: Group similar games together.
+            // Group similar games together.
 
             var groups = new List<GameGroup>();
 
@@ -627,7 +618,7 @@ namespace Recommendations_engine
                 }
             }
 
-            // STEP 4: Allocate 100 recommendation slots proportionally
+            // Allocate 100 recommendation slots proportionally
             // according to each group's share of the 500 games.
 
             int targetCount = Math.Min(100, recommendations.Count);
@@ -658,7 +649,7 @@ namespace Recommendations_engine
                 allocation.Count++;
             }
 
-            // STEP 5: Select the highest-scoring games from each group.
+            // Select the highest-scoring games from each group.
 
             var finalRecommendations = allocations
                 .SelectMany(a => a.Group.Games

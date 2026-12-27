@@ -430,6 +430,100 @@
     letter-spacing: 1px;
 }
 
+
+/* Full-screen modal backdrop */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    z-index: 99999;
+    padding: 20px;
+}
+
+/* Actual popup window */
+.edit-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: #171d2b;
+    border: 1px solid #354158;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+    animation: modalAppear 0.2s ease-out;
+}
+
+/* Modal entrance animation */
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Form layout */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+    .edit-form label {
+        color: #aab5c8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .edit-form input,
+    .edit-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+        background: #101521;
+        color: white;
+        border: 1px solid #354158;
+        border-radius: 8px;
+        font: inherit;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+        .edit-form input:focus,
+        .edit-form textarea:focus {
+            border-color: #638cff;
+        }
+
+    .edit-form textarea {
+        resize: vertical;
+    }
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.error-message {
+    color: #ff6464;
+    font-size: 13px;
+}
+
+
 /* RESPONSIVE */
 @media (max-width: 850px) {
     .account-layout {

@@ -676,6 +676,100 @@ main[b-0ivl6nkd6z] {
     letter-spacing: 1px;
 }
 
+
+/* Full-screen modal backdrop */
+.modal-overlay[b-6k99bkmq6s] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    z-index: 99999;
+    padding: 20px;
+}
+
+/* Actual popup window */
+.edit-modal[b-6k99bkmq6s] {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: #171d2b;
+    border: 1px solid #354158;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+    animation: modalAppear-b-6k99bkmq6s 0.2s ease-out;
+}
+
+/* Modal entrance animation */
+@keyframes modalAppear-b-6k99bkmq6s {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Form layout */
+.edit-form[b-6k99bkmq6s] {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+    .edit-form label[b-6k99bkmq6s] {
+        color: #aab5c8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .edit-form input[b-6k99bkmq6s],
+    .edit-form textarea[b-6k99bkmq6s] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px;
+        background: #101521;
+        color: white;
+        border: 1px solid #354158;
+        border-radius: 8px;
+        font: inherit;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+        .edit-form input:focus[b-6k99bkmq6s],
+        .edit-form textarea:focus[b-6k99bkmq6s] {
+            border-color: #638cff;
+        }
+
+    .edit-form textarea[b-6k99bkmq6s] {
+        resize: vertical;
+    }
+
+.modal-actions[b-6k99bkmq6s] {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.error-message[b-6k99bkmq6s] {
+    color: #ff6464;
+    font-size: 13px;
+}
+
+
 /* RESPONSIVE */
 @media (max-width: 850px) {
     .account-layout[b-6k99bkmq6s] {
@@ -1378,8 +1472,9 @@ h3[b-nd650xvqjo] {
 
 /* HOME PAGE */
 .home-page[b-og9lth152u] {
+    position: relative;
     min-height: 100vh;
-    padding: 25px;
+    padding: 100px 25px 25px;
     box-sizing: border-box;
     background: #0b0d14;
     color: white;
@@ -1613,6 +1708,109 @@ h3[b-nd650xvqjo] {
         gap: 15px;
     }
 }
+
+.home-account-actions[b-og9lth152u] {
+    position: absolute;
+    top: 35px;
+    right: 45px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.home-login-btn[b-og9lth152u],
+.home-register-btn[b-og9lth152u] {
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.home-login-btn[b-og9lth152u] {
+    background: transparent;
+    color: #d1d5e5;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+    .home-login-btn:hover[b-og9lth152u] {
+        color: white;
+        border-color: #a78bfa;
+        background: rgba(167,139,250,0.08);
+    }
+
+.home-register-btn[b-og9lth152u] {
+    background: #8b5cf6;
+    color: white;
+    border: 1px solid #8b5cf6;
+    box-shadow: 0 4px 15px rgba(139,92,246,0.2);
+}
+
+    .home-register-btn span[b-og9lth152u] {
+        margin-left: 8px;
+    }
+
+    .home-register-btn:hover[b-og9lth152u] {
+        background: #a78bfa;
+        border-color: #a78bfa;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139,92,246,0.35);
+    }
+
+@media (max-width: 500px) {
+    .home-account-actions[b-og9lth152u] {
+        top: 25px;
+        right: 25px;
+        gap: 8px;
+    }
+
+    .home-login-btn[b-og9lth152u],
+    .home-register-btn[b-og9lth152u] {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+}
+/* _content/CloudOpsBlazor/Components/Pages/NotFoundPage.razor.rz.scp.css */
+.not-found-container[b-wg2lnw3zxw] {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+    .not-found-container h1[b-wg2lnw3zxw] {
+        font-size: 120px;
+        font-weight: 900;
+        margin: 0;
+        color: #638cff;
+    }
+
+    .not-found-container h2[b-wg2lnw3zxw] {
+        font-size: 32px;
+        margin: 10px 0;
+    }
+
+    .not-found-container p[b-wg2lnw3zxw] {
+        color: #aab5c8;
+        max-width: 450px;
+        line-height: 1.6;
+    }
+
+    .not-found-container a[b-wg2lnw3zxw] {
+        margin-top: 20px;
+        padding: 12px 24px;
+        background: #638cff;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+    }
 /* _content/CloudOpsBlazor/Components/Pages/Recommendations.razor.rz.scp.css */
 .games-grid[b-arvpdrfaze] {
     display: grid;

@@ -18,6 +18,53 @@
     ]
   },
   {
+    "ContainingType": "Recommendation_engine.Controllers.AccountsController",
+    "Method": "GetProfPrefs",
+    "RelativePath": "Accounts/profile_preferences/{userid}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userid",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Recommendation_engine.DTO.ProfilePrefs",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Recommendation_engine.Controllers.AccountsController",
+    "Method": "UpdateAccount",
+    "RelativePath": "Accounts/updateprofile/{userid}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userid",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Recommendation_engine.DTO.UpdateAccountDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Recommendations_engine.GamesController",
     "Method": "GetGames",
     "RelativePath": "api/Games",

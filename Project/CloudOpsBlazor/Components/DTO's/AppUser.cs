@@ -3,7 +3,7 @@ using CloudOpsBlazor.Components;
 
 namespace CloudOpsBlazor.Components
 {
-    public class AppUser
+    public class AppUser // This is the same as the entity in the API.
     {
         public string UserId { get; set; }
 
