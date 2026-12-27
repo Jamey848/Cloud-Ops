@@ -1,6 +1,6 @@
 ﻿namespace CloudOpsBlazor.Components
 {
-    public class Game_popularity
+    public class Game_popularity // popularity entity.
     {
         public string? Url { get; set; }
         public long? PlayerPeak { get; set; }

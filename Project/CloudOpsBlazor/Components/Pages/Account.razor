@@ -1,11 +1,13 @@
 ﻿@page "/Account"
 @using CloudOpsBlazor.Services
+@using System.Net.Http.Json
+
 @inject AuthService Auth
 @inject NavigationManager Navigation
-@rendermode InteractiveServer
 @inject HttpClient Http
 
-<p>@status</p>
+@rendermode InteractiveServer
+
 
 @if (isLoggedIn && currentuser != null)
 {
@@ -22,7 +24,6 @@
                 </div>
             </div>
 
-
             <div class="account-layout">
 
                 <!-- LEFT SIDE: GAMING PROFILE -->
@@ -37,20 +38,30 @@
 
                         <div class="profile-identity">
                             <span class="section-tag">YOUR GAMING IDENTITY</span>
-                            <h2>@currentuser.ProfileName</h2>
+
+                            <div class="editable-heading">
+                                <h2>@currentuser.ProfileName</h2>
+
+                                <button class="icon-button"
+                                        title="Edit profile name"
+                                        @onclick='() => OpenEditModal("ProfileName")'>
+                                    ✏
+                                </button>
+                            </div>
                         </div>
 
                     </section>
-
 
                     <!-- PROFILE DESCRIPTION -->
                     <section class="account-card">
 
                         <div class="card-heading">
                             <h3>About Me</h3>
-                            <button class="icon-button" aria-label="Edit description"
+
+                            <button class="icon-button"
+                                    title="Edit description"
                                     @onclick='() => OpenEditModal("ProfileDescription")'>
-                                ✎
+                                ✏
                             </button>
                         </div>
 
@@ -59,7 +70,6 @@
                         </p>
 
                     </section>
-
 
                     <!-- GAMING SUMMARY -->
                     <section class="account-card">
@@ -74,55 +84,31 @@
                         <div class="stats-grid">
 
                             <div class="stat-card">
-                                <span class="stat-number">24</span>
+                                <span class="stat-number">
+                                    @(prefs?.AmountFavorite ?? 0)
+                                </span>
                                 <span class="stat-label">Favourite Games</span>
                             </div>
 
                             <div class="stat-card">
-                                <span class="stat-number">128</span>
-                                <span class="stat-label">Games Explored</span>
+                                <span class="stat-number">
+                                    @(prefs?.AmountLike ?? 0)
+                                </span>
+                                <span class="stat-label">Liked Games</span>
                             </div>
 
                             <div class="stat-card">
-                                <span class="stat-number">12</span>
-                                <span class="stat-label">Genres Enjoyed</span>
+                                <span class="stat-number">
+                                    @(prefs?.AmountDislike ?? 0)
+                                </span>
+                                <span class="stat-label">Disliked Games</span>
                             </div>
 
-                        </div>
-
-                    </section>
-
-                    <!-- STEAM LIBRARY -->
-                    <section class="account-card steam-card">
-
-                        <div class="steam-heading">
-                            <div>
-                                <span class="section-tag">EXTERNAL INTEGRATION</span>
-                                <h3>Steam Library</h3>
-                                <p>Bring your Steam gaming library into CloudOps.</p>
-                            </div>
-
-                            <div class="steam-icon">S</div>
-                        </div>
-
-                        <div class="steam-connect">
-                            <div>
-                                <h4>Connect your Steam account</h4>
-                                <p>
-                                    Discover your library, recently played games
-                                    and gaming statistics.
-                                </p>
-                            </div>
-
-                            <button class="connect-button">
-                                Connect Steam →
-                            </button>
                         </div>
 
                     </section>
 
                 </main>
-
 
                 <!-- RIGHT SIDE: ACCOUNT DETAILS -->
                 <aside class="account-sidebar">
@@ -134,13 +120,7 @@
                                 <span class="section-tag">PERSONAL DETAILS</span>
                                 <h3>Your Credentials</h3>
                             </div>
-
-                            <button class="settings-button"
-                                    aria-label="Account settings">
-                                ⚙
-                            </button>
                         </div>
-
 
                         <!-- PROFILE NAME -->
                         <div class="credential-item">
@@ -148,97 +128,29 @@
 
                             <div class="credential-value">
                                 <span>@currentuser.ProfileName</span>
-
-                                <button class="edit-button"
-                                        aria-label="Edit profile name"
-                                        @onclick='() => OpenEditModal("ProfileName")'>
-                                    ✎
-                                </button>
                             </div>
                         </div>
-
 
                         <!-- EMAIL -->
                         <div class="credential-item">
                             <label>EMAIL ADDRESS</label>
 
                             <div class="credential-value">
-                                <span>user@example.com</span>
-
-                                <button class="edit-button"
-                                        aria-label="Edit email"
-                                        @onclick='() => OpenEditModal("Email")'>
-                                    ✎
-                                </button>
+                                <span>@currentuser.Email</span>
                             </div>
                         </div>
-
 
                         <!-- USER ID -->
                         <div class="credential-item">
                             <label>USER ID</label>
 
                             <div class="credential-value">
-                                <span>USR-000001</span>
+                                <span>@currentuser.UserId</span>
                             </div>
 
                             <span class="credential-hint">
                                 Your unique CloudOps identifier.
                             </span>
-                        </div>
-
-
-                        <!-- PASSWORD -->
-                        <div class="credential-item">
-                            <label>PASSWORD</label>
-
-                            <div class="credential-value">
-                                <span>••••••••••••</span>
-
-                                <button class="edit-button"
-                                        aria-label="Change password"
-                                        @onclick='() => OpenEditModal("Password")'>
-                                    ✎
-                                </button>
-                            </div>
-                        </div>
-
-
-                        <!-- SETTINGS -->
-                        <div class="account-management">
-
-                            <span class="section-tag">ACCOUNT MANAGEMENT</span>
-
-                            <button class="management-button">
-                                <span>⚙</span>
-                                Account Settings
-                                <span class="management-arrow">→</span>
-                            </button>
-
-                            <button class="management-button danger">
-                                <span>⌫</span>
-                                Delete Account
-                                <span class="management-arrow">→</span>
-                            </button>
-
-                        </div>
-
-                    </section>
-
-
-                    <!-- ACCOUNT STATUS -->
-                    <section class="account-card status-card">
-
-                        <span class="section-tag">ACCOUNT STATUS</span>
-
-                        <div class="status-row">
-                            <span>Account</span>
-                            <span class="status-active">● Active</span>
-                        </div>
-
-                        <div class="status-row">
-                            <span>Steam</span>
-                            <span class="status-disconnected">Not connected</span>
                         </div>
 
                     </section>
@@ -247,6 +159,79 @@
 
             </div>
 
+            <!-- EDIT MODAL -->
+            @if (showEditModal)
+            {
+                <div class="modal-overlay">
+
+                    <div class="edit-modal">
+
+                        <div class="card-heading">
+                            <h3>Edit @editMode</h3>
+
+                            <button class="icon-button"
+                                    @onclick="CloseEditModal">
+                                ✕
+                            </button>
+                        </div>
+
+                        <div class="edit-form">
+
+                            <label>
+                                @editMode
+                            </label>
+
+                            @if (editMode == "ProfileDescription")
+                            {
+                                <textarea @bind="editValue"
+                                          rows="5"
+                                          placeholder="Tell us about yourself...">
+                                            </textarea>
+                            }
+                            else if (editMode == "Email")
+                            {
+                                <input type="email"
+                                       @bind="editValue"
+                                       placeholder="Enter your email address" />
+                            }
+                            else
+                            {
+                                <input type="text"
+                                       @bind="editValue"
+                                       placeholder="Enter your profile name" />
+                            }
+
+                            <div class="modal-actions">
+
+                                <button class="management-button"
+                                        @onclick="CloseEditModal"
+                                        disabled="@isSaving">
+                                    Cancel
+                                </button>
+
+                                <button class="management-button"
+                                        @onclick="SaveChanges"
+                                        disabled="@isSaving">
+                                    @(isSaving ? "Saving..." : "Save Changes")
+                                </button>
+
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(editError))
+                            {
+                                <p class="error-message">
+                                    @editError
+                                </p>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+            <!-- FOOTER -->
             <footer class="account-footer">
                 CLOUDOPS ACCOUNT MANAGEMENT
                 <span>YOUR PROFILE. YOUR IDENTITY.</span>
@@ -257,27 +242,40 @@
     </div>
 }
 
+
 @code {
+
+    // ACCOUNT DATA
+
     private string status = "Account component initialized...";
     private bool isLoggedIn;
 
     public AppUser currentuser;
+    public ProfilePrefs prefs;
+
+
+    // EDIT MODAL DATA
 
     private bool showEditModal = false;
+    private bool isSaving = false;
+
     private string editMode = "";
+    private string editValue = "";
+    private string editError = "";
+
+
+    // INITIALIZATION
 
     protected override void OnInitialized()
     {
         Console.WriteLine("ACCOUNT: OnInitialized executed!");
     }
 
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-
         if (!firstRender)
-        {
             return;
-        }
 
         try
         {
@@ -292,22 +290,52 @@
                 Navigation.NavigateTo("/");
                 return;
             }
+
+            status = "User successfully loaded!";
+
+            var response = await Http.PostAsJsonAsync(
+                "Authentication/GetUser",
+                Auth.UserId
+            );
+
+            if (response.IsSuccessStatusCode)
+            {
+                currentuser = await response.Content
+                    .ReadFromJsonAsync<AppUser>();
+
+                if (currentuser != null)
+                {
+                    string userid = currentuser.UserId;
+
+                    var prefsResponse = await Http.GetAsync(
+                        $"Accounts/profile_preferences/{Uri.EscapeDataString(userid)}"
+                    );
+
+                    if (prefsResponse.IsSuccessStatusCode)
+                    {
+                        prefs = await prefsResponse.Content
+                            .ReadFromJsonAsync<ProfilePrefs>();
+                    }
+                    else
+                    {
+                        prefs = new ProfilePrefs
+                        {
+                            UserId = userid,
+                            AmountFavorite = 0,
+                            AmountLike = 0,
+                            AmountDislike = 0
+                        };
+
+                        Console.WriteLine(
+                            $"Failed to load preferences: {prefsResponse.StatusCode}"
+                        );
+                    }
+                }
+            }
             else
             {
-                status = "User successfully loaded!";
-                var response = await Http.PostAsJsonAsync(
-                    "Authentication/GetUser",
-                    Auth.UserId
-                );
-
-                if (response.IsSuccessStatusCode)
-                {
-                    currentuser = await response.Content.ReadFromJsonAsync<AppUser>();
-                }
-                else
-                {
-                    currentuser = null;
-                }
+                currentuser = null;
+                status = "Failed to load user.";
             }
         }
         catch (Exception ex)
@@ -319,14 +347,128 @@
         StateHasChanged();
     }
 
+
+    // OPEN EDIT MODAL
+
     private void OpenEditModal(string mode)
     {
         editMode = mode;
+        editError = "";
+
+        // Load existing value into the input.
+
+        editValue = mode switch
+        {
+            "ProfileName" => currentuser.ProfileName ?? "",
+
+            "ProfileDescription" => currentuser.ProfileDescription ?? "",
+
+            "Email" => currentuser.Email ?? "",
+
+            _ => ""
+        };
+
         showEditModal = true;
     }
 
+
+    // CLOSE EDIT MODAL
+
     private void CloseEditModal()
     {
+        if (isSaving)
+            return;
+
         showEditModal = false;
+        editError = "";
     }
+
+
+    // SAVE ACCOUNT CHANGES
+
+
+    private async Task SaveChanges()
+    {
+        if (currentuser == null || isSaving)
+            return;
+
+        editError = "";
+
+        if (string.IsNullOrWhiteSpace(editValue))
+        {
+            editError = "This field cannot be empty.";
+            return;
+        }
+
+        isSaving = true;
+
+        try
+        {
+            var dto = new UpdateAccountDto();
+
+            switch (editMode)
+            {
+                case "ProfileName":
+                    dto.ProfileName = editValue.Trim();
+                    break;
+
+                case "ProfileDescription":
+                    dto.ProfileDescription = editValue.Trim();
+                    break;
+
+                case "Email":
+                    dto.Email = editValue.Trim();
+                    break;
+
+                default:
+                    editError = "Invalid edit mode.";
+                    return;
+            }
+
+            var response = await Http.PutAsJsonAsync(
+                $"Accounts/updateprofile/{Uri.EscapeDataString(currentuser.UserId)}",
+                dto
+            );
+
+            if (response.IsSuccessStatusCode)
+            {
+                switch (editMode)
+                {
+                    case "ProfileName":
+                        currentuser.ProfileName = editValue.Trim();
+                        break;
+
+                    case "ProfileDescription":
+                        currentuser.ProfileDescription = editValue.Trim();
+                        break;
+
+                    case "Email":
+                        currentuser.Email = editValue.Trim();
+                        break;
+                }
+
+                status = "Account updated successfully!";
+                showEditModal = false;
+            }
+            else
+            {
+                editError = await response.Content.ReadAsStringAsync();
+
+                if (string.IsNullOrWhiteSpace(editError))
+                    editError = $"Failed to update account. Status: {response.StatusCode}";
+            }
+        }
+        catch (Exception ex)
+        {
+            editError = $"Something went wrong: {ex.Message}";
+            Console.WriteLine($"UPDATE ACCOUNT ERROR: {ex}");
+        }
+        finally
+        {
+            isSaving = false;
+            StateHasChanged();
+        }
+    }
+
 }
+

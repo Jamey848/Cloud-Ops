@@ -36,9 +36,6 @@ namespace CloudOpsBlazor.Services
             {
                 var session = await _supabase.Auth.SignIn(email, password);
 
-                Console.WriteLine($"Login user ID: {session?.User?.Id}");
-                Console.WriteLine($"Current user ID: {_supabase.Auth.CurrentUser?.Id}");
-
                 UserId = session.User.Id;
                 await _storage.SetAsync("UserId", UserId);
 
@@ -69,8 +66,6 @@ namespace CloudOpsBlazor.Services
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"LOADUSER ERROR: {ex}");
-
                 UserId = "Logged Out";
                 return false;
             }
@@ -124,9 +119,6 @@ namespace CloudOpsBlazor.Services
                 {
                     string error = await apiResponse.Content.ReadAsStringAsync();
 
-                    Console.WriteLine($"HTTP Status: {apiResponse.StatusCode}");
-                    Console.WriteLine($"API Error: {error}");
-
                     return $"Profile creation failed: {apiResponse.StatusCode} - {error}";
                 }
                 else
@@ -159,7 +151,72 @@ namespace CloudOpsBlazor.Services
 
             return result.Value;
         }
+
+
+
+        /*public async Task<string> UpdateAccount( I. GIVE. UP
+            string? email = null,
+            string? displayName = null,
+            string? description = null,
+            string? profilePicture = null)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(UserId) || UserId == "Logged Out")
+                    return "You must be logged in.";
+
+                // Only update Supabase Auth when Auth fields have changed.
+                if (!string.IsNullOrWhiteSpace(email) ||
+                    !string.IsNullOrWhiteSpace(displayName))
+                {
+                    var attrs = new UserAttributes();
+
+                    if (!string.IsNullOrWhiteSpace(email))
+                    {
+                        attrs.Email = email.Trim();
+                        Console.WriteLine($"Updating email to: '{attrs.Email}'");
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(displayName))
+                    {
+                        attrs.Data = new Dictionary<string, object>
+                        {
+                            { "Display name", displayName.Trim() }
+                        };
+                    }
+
+                    await _supabase.Auth.Update(attrs);
+                }
+
+                // Update the application profile.
+                var dto = new UpdateAccountDto
+                {
+                    ProfileName = string.IsNullOrWhiteSpace(displayName) ? null : displayName.Trim(),
+                    ProfileDescription = string.IsNullOrWhiteSpace(description) ? null : description.Trim(),
+                    ProfilePicture = profilePicture,
+                    Email = string.IsNullOrWhiteSpace(email) ? null : email.Trim()
+                };
+
+                var response = await _httpClient.PutAsJsonAsync(
+                    $"Accounts/updateprofile/{Uri.EscapeDataString(UserId)}",
+                    dto
+                );
+
+                if (!response.IsSuccessStatusCode)
+                    return "Supabase updated, but profile update failed.";
+
+                return "Account updated successfully!";
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"UpdateAccount error: {ex}");
+                return $"Account update failed: {ex.Message}";
+            }
+        }*/
+
+
     }
+
 
 
     /*public class AuthService

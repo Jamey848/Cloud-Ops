@@ -2,8 +2,9 @@
 
 /* HOME PAGE */
 .home-page {
+    position: relative;
     min-height: 100vh;
-    padding: 25px;
+    padding: 100px 25px 25px;
     box-sizing: border-box;
     background: #0b0d14;
     color: white;
@@ -235,5 +236,69 @@
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 15px;
+    }
+}
+
+.home-account-actions {
+    position: absolute;
+    top: 35px;
+    right: 45px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.home-login-btn,
+.home-register-btn {
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.home-login-btn {
+    background: transparent;
+    color: #d1d5e5;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+    .home-login-btn:hover {
+        color: white;
+        border-color: #a78bfa;
+        background: rgba(167,139,250,0.08);
+    }
+
+.home-register-btn {
+    background: #8b5cf6;
+    color: white;
+    border: 1px solid #8b5cf6;
+    box-shadow: 0 4px 15px rgba(139,92,246,0.2);
+}
+
+    .home-register-btn span {
+        margin-left: 8px;
+    }
+
+    .home-register-btn:hover {
+        background: #a78bfa;
+        border-color: #a78bfa;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139,92,246,0.35);
+    }
+
+@media (max-width: 500px) {
+    .home-account-actions {
+        top: 25px;
+        right: 25px;
+        gap: 8px;
+    }
+
+    .home-login-btn,
+    .home-register-btn {
+        padding: 9px 13px;
+        font-size: 12px;
     }
 }

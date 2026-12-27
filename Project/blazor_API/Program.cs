@@ -28,7 +28,7 @@ namespace Recommendations_engine
             /*if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
-                app.UseSwaggerUI();
+                app.UseSwaggerUI(); This is now what prevents public access to swagger.
             }*/
 
             app.UseSwagger();

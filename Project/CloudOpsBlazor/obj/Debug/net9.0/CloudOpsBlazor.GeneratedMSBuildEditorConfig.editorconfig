@@ -24,10 +24,6 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Counter.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xDb3VudGVyLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Error.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xFcnJvci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -87,6 +83,10 @@ build_metadata.AdditionalFiles.CssScope = b-oqioa4tpd8
 [C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-og9lth152u
+
+[C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/NotFoundPage.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xOb3RGb3VuZFBhZ2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-wg2lnw3zxw
 
 [C:/Users/jamey/Vakken jaar 3/Semester 1/Cloud & Ops/Fixed Cloud & Ops Github/Project/CloudOpsBlazor/Components/Pages/Recommendations.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xSZWNvbW1lbmRhdGlvbnMucmF6b3I=

@@ -25,7 +25,7 @@ namespace Recommendations_engine
                                                                                 ModelBuilder modelBuilder is the tool you use to configure that model.
                                                                             */
         {
-            base.OnModelCreating(modelBuilder);
+            base.OnModelCreating(modelBuilder); // = Call the base function from the parent (DBcontext) of OnModelCreating
 
             modelBuilder.Entity<UTG>(entity =>
             {
@@ -33,9 +33,11 @@ namespace Recommendations_engine
 
                 entity.HasKey(p => new { p.UserID, p.TagID });
 
-                entity.HasOne<AppUser>()
-                    .WithMany()
+                entity.HasOne<AppUser>() // From the perspective of UTG: Each UTG belongs to 1 user.
+                    .WithMany() // From the perspective of user: Each user can have multiple UTG's
                     .HasForeignKey(p => p.UserID);
+                // Note that UTG doesn't have a class for user. Strictly speaking that isn't necessary to have navigational properties. But it does make it easier to get all information.
+                // You now for example, cannot include user UTG's by using Include(u => u.UTG), because 'u' (= user) doesn't have that property.
 
                 entity.HasOne<Tag>()
                     .WithMany()

@@ -117,25 +117,9 @@
                 </section>
             }
 
-            <!-- PRICE -->
-            <section class="filter-section">
-                <h4>Maximum price</h4>
-
-                <div class="price-value">
-                    <span>€ @MaxPrice</span>
-                </div>
-
-                <input type="range"
-                       min="0"
-                       max="100"
-                       step="1"
-                       @bind="MaxPrice"
-                       class="price-slider" />
-            </section>
-
         </aside>
 
-        <!-- RESULTS -->
+        <!-- Display results -->
         <main class="explorer-results">
 
             <div class="results-toolbar">
@@ -145,17 +129,9 @@
                         Browse your game collection
                     </span>
                 </div>
-
-                <select @bind="SortOrder">
-                    <option value="popularity">Popularity</option>
-                    <option value="name">Name</option>
-                    <option value="price_asc">Price: Low to High</option>
-                    <option value="price_desc">Price: High to Low</option>
-                    <option value="release">Release Date</option>
-                </select>
             </div>
 
-            <!-- SELECTED FILTERS -->
+            <!-- Select filters -->
             <div class="selected-filters">
 
                 @foreach (var id in SelectedGenres)
@@ -200,7 +176,7 @@
 
             </div>
 
-            <!-- GAME RESULTS -->
+            <!-- The game results are displayed here... -->
             @if (LoadingGames)
             {
                 <div class="loading-text">
@@ -237,7 +213,8 @@
                                   IsLoggedIn="@isLoggedIn"
                                   SavedPreference="@(userPreferences.FirstOrDefault(
                                           p => p.AppID == game.Appid
-                                      ))" />
+                                      ))"
+                                  OnGameSelected="OpenGameDetails" />
                     }
                 </div>
 
@@ -263,6 +240,10 @@
         </main>
 
     </div>
+
+    <GameDetails Game="selectedGame"
+                 IsVisible="@isGameDetailsOpen"
+                 OnClose="CloseGameDetails" />
 </div>
 
 @code {
@@ -280,6 +261,9 @@
     private bool isLoggedIn;
 
     private List<UpdatePreference> userPreferences = new();
+
+    private bool isGameDetailsOpen = false;
+    private game_card? selectedGame;
 
     // METADATA MODELS
 
@@ -478,20 +462,24 @@
                     await Http.GetFromJsonAsync<List<UpdatePreference>>(url)
                     ?? new();
             }
-
-            Console.WriteLine("===== EXPLORER AUTH CHECK =====");
-            Console.WriteLine($"UserID: {userId ?? "NULL"}");
-            Console.WriteLine($"IsLoggedIn: {isLoggedIn}");
-            Console.WriteLine($"Preferences loaded: {userPreferences.Count}");
-            Console.WriteLine("===============================");
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"EXPLORER PREFERENCES ERROR: {ex.Message}");
-
             userId = null;
             isLoggedIn = false;
             userPreferences = new();
         }
+    }
+
+    private void OpenGameDetails(game_card game)
+    {
+        selectedGame = game;
+        isGameDetailsOpen = true;
+    }
+
+    private void CloseGameDetails()
+    {
+        isGameDetailsOpen = false;
+        selectedGame = null;
     }
 }
