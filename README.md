@@ -1,7 +1,5 @@
 # Cloud-Ops-project
 
-> **DISCLAIMER:** THE APPLICATION IS STILL UNDER CONSTRUCTION. README WILL BE CHANGED AS NEW FEATURES ARE INTRODUCED.
-
 ## Purpose
 
 Ever find the steam recommendation system a little too... broad? You're not alone! Thousands of gamers often wish they could explore games beyondd the general interest matches and top scoring games.
@@ -45,3 +43,20 @@ docker-compose up --build -d
 Check the terminal output: you should see 2 containers running. To access the application, visit [http://localhost:8081/](http://localhost:8081/)
 
 Now you should see the home page of the application!
+
+## Public access
+
+The application is available online via the following url:
+
+https://my-blazor-790778855270.europe-west1.run.app/
+
+If you are running the application locally, I HIGHLY advice you make use of docker-compose, as you are likely to run into dependancy issues otherwise.
+
+### AI transparancy
+AI was used during the development of this project. Particulary for:
+- Writing code around concepts I designed.
+- Explaining code and functions of the application.
+- Desiging frontend and making styling choises.
+- Debugging and fixing mistakes.
+
+I want to emphasize that the project is a product of my making and not something fully AI generated. AI acted exclusivly as my assistent. Nearly all project decisions were shaped by me.
